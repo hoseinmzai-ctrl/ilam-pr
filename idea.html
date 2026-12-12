@@ -8,8 +8,10 @@
   <meta name="theme-color" content="#0d1b45">
   <title>فرم ثبت ایده | روابط عمومی منطقه ایلام</title>
   <link rel="preload" href="assets/fonts/IRANSans_Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=3">
-  <link rel="stylesheet" href="assets/css/portal.css?v=4">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/logo-96.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-180.png">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/portal.css?v=5">
 </head>
 <body>
   <header id="site-header"></header>
@@ -33,16 +35,18 @@
 
         <div id="idea-step-form">
           <form id="idea-form" class="form card" novalidate autocomplete="on">
-            <div class="field"><label for="i-first">نام</label><input id="i-first" class="input" maxlength="40" autocomplete="given-name" required></div>
-            <div class="field"><label for="i-last">نام خانوادگی</label><input id="i-last" class="input" maxlength="40" autocomplete="family-name" required></div>
-            <div class="field"><label for="i-nid">کد ملی</label><input id="i-nid" class="input" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="off" required></div>
-            <div class="field"><label for="i-phone">شمارهٔ تماس (همراه)</label><input id="i-phone" class="input" inputmode="tel" maxlength="11" dir="ltr" placeholder="09xxxxxxxxx" autocomplete="tel" required></div>
-            <div class="field field--wide"><label for="i-topic">موضوع (چالش) انتخابی</label><select id="i-topic" class="select" required><option value="">انتخاب کنید…</option></select></div>
-            <div class="field field--wide"><label for="i-title">عنوان ایده</label><input id="i-title" class="input" maxlength="150" required></div>
-            <div class="field field--wide"><label for="i-problem">شرح مسئله</label><textarea id="i-problem" class="textarea" maxlength="3000" rows="6" required></textarea></div>
-            <div class="field field--wide"><label for="i-solution">پیشنهاد / راهکار</label><textarea id="i-solution" class="textarea" maxlength="4000" rows="7" required></textarea></div>
-            <div class="field field--wide"><label for="i-method">روش اجرا</label><textarea id="i-method" class="textarea" maxlength="3000" rows="6" required></textarea></div>
-            <div class="field field--wide"><label for="i-outcome">دستاورد مورد انتظار</label><textarea id="i-outcome" class="textarea" maxlength="2000" rows="5" required></textarea></div>
+            <p class="form-note field--wide" style="margin:0">موارد ستاره‌دار <span class="req">*</span> الزامی‌اند. متن ایده تا پیش از ثبت، فقط در همین مرورگر به‌صورت پیش‌نویس نگه داشته می‌شود؛ نام، کد ملی و شمارهٔ تماس در پیش‌نویس ذخیره نمی‌شوند.</p>
+            <div id="idea-draft" class="draft-bar field--wide" role="status" hidden><span>پیش‌نویس قبلی شما بازیابی شد.</span><button id="idea-draft-clear" class="btn btn--soft" type="button">پاک کردن پیش‌نویس</button></div>
+            <div class="field"><label for="i-first">نام <span class="req" aria-hidden="true">*</span></label><input id="i-first" class="input" maxlength="40" autocomplete="given-name" required></div>
+            <div class="field"><label for="i-last">نام خانوادگی <span class="req" aria-hidden="true">*</span></label><input id="i-last" class="input" maxlength="40" autocomplete="family-name" required></div>
+            <div class="field"><label for="i-nid">کد ملی <span class="req" aria-hidden="true">*</span></label><input id="i-nid" class="input" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="off" required></div>
+            <div class="field"><label for="i-phone">شمارهٔ تماس (همراه) <span class="req" aria-hidden="true">*</span></label><input id="i-phone" class="input" inputmode="tel" maxlength="11" dir="ltr" placeholder="09xxxxxxxxx" autocomplete="tel" required></div>
+            <div class="field field--wide"><label for="i-topic">موضوع (چالش) انتخابی <span class="req" aria-hidden="true">*</span></label><select id="i-topic" class="select" required><option value="">انتخاب کنید…</option></select></div>
+            <div class="field field--wide"><label for="i-title">عنوان ایده <span class="req" aria-hidden="true">*</span></label><input id="i-title" class="input" maxlength="150" required></div>
+            <div class="field field--wide"><label for="i-problem">شرح مسئله <span class="req" aria-hidden="true">*</span></label><textarea id="i-problem" class="textarea" maxlength="3000" rows="6" required></textarea></div>
+            <div class="field field--wide"><label for="i-solution">پیشنهاد / راهکار <span class="req" aria-hidden="true">*</span></label><textarea id="i-solution" class="textarea" maxlength="4000" rows="7" required></textarea></div>
+            <div class="field field--wide"><label for="i-method">روش اجرا <span class="req" aria-hidden="true">*</span></label><textarea id="i-method" class="textarea" maxlength="3000" rows="6" required></textarea></div>
+            <div class="field field--wide"><label for="i-outcome">دستاورد مورد انتظار <span class="req" aria-hidden="true">*</span></label><textarea id="i-outcome" class="textarea" maxlength="2000" rows="5" required></textarea></div>
             <div class="field field--wide"><label for="i-resources">منابع یا امکانات موردنیاز</label><textarea id="i-resources" class="textarea" maxlength="2000" rows="4"></textarea></div>
             <div class="privacy-box field--wide placeholder-note" style="margin:0">کد ملی و شمارهٔ تماس فقط برای اجرای این فراخوان و پیگیری ایده استفاده می‌شوند، در هیچ صفحهٔ عمومی نمایش داده نمی‌شوند و فقط مدیران مجاز به آن‌ها دسترسی دارند.</div>
             <label class="check-line field--wide"><input id="i-consent" type="checkbox"> <span>متوجه شدم و با استفادهٔ اطلاعاتم برای این فراخوان موافقم.</span></label>
@@ -73,10 +77,10 @@
   </main>
   <footer id="site-footer"></footer>
   <script src="assets/data/content.js?v=4"></script>
-  <script src="assets/js/layout.js?v=4"></script>
-  <script src="assets/js/portal.js?v=3"></script>
+  <script src="assets/js/layout.js?v=5"></script>
+  <script src="assets/js/portal.js?v=4"></script>
   <script src="assets/js/pages.js?v=3"></script>
 
-  <script src="assets/js/fx.js?v=3" defer></script>
+  <script src="assets/js/fx.js?v=4" defer></script>
 </body>
 </html>
