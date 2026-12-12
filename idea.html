@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d1b45">
+  <title>فرم ثبت ایده | روابط عمومی منطقه ایلام</title>
+  <link rel="preload" href="assets/fonts/IRANSans_Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/portal.css?v=3">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero hero--page" data-scroll>
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero__body">
+          <p class="eyebrow">ثبت ایدهٔ فناورانه</p>
+          <h1 id="page-title">فرم ثبت ایده</h1>
+          <p class="lead">اطلاعات خود و شرح ایده را وارد کنید. پیش از ثبت نهایی، خلاصهٔ اطلاعات برای بازبینی نمایش داده می‌شود.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-scroll id="idea">
+      <div class="wrap" style="max-width:900px">
+        <div id="idea-mode" class="mode-banner" hidden><b>حالت آزمایشی:</b> ثبت زنده هنوز فعال نشده است. می‌توانید فرم را پر و بازبینی کنید، اما اطلاعات ارسال و ذخیره نمی‌شود.</div>
+        <ol id="idea-stepper" class="stepper"><li aria-current="step">۱. اطلاعات و شرح ایده</li><li>۲. بازبینی</li><li>۳. کد پیگیری</li></ol>
+
+        <div id="idea-step-form">
+          <form id="idea-form" class="form card" novalidate autocomplete="on">
+            <div class="field"><label for="i-first">نام</label><input id="i-first" class="input" maxlength="40" autocomplete="given-name" required></div>
+            <div class="field"><label for="i-last">نام خانوادگی</label><input id="i-last" class="input" maxlength="40" autocomplete="family-name" required></div>
+            <div class="field"><label for="i-nid">کد ملی</label><input id="i-nid" class="input" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="off" required></div>
+            <div class="field"><label for="i-phone">شمارهٔ تماس (همراه)</label><input id="i-phone" class="input" inputmode="tel" maxlength="11" dir="ltr" placeholder="09xxxxxxxxx" autocomplete="tel" required></div>
+            <div class="field field--wide"><label for="i-topic">موضوع (چالش) انتخابی</label><select id="i-topic" class="select" required><option value="">انتخاب کنید…</option></select></div>
+            <div class="field field--wide"><label for="i-title">عنوان ایده</label><input id="i-title" class="input" maxlength="150" required></div>
+            <div class="field field--wide"><label for="i-problem">شرح مسئله</label><textarea id="i-problem" class="textarea" maxlength="3000" rows="6" required></textarea></div>
+            <div class="field field--wide"><label for="i-solution">پیشنهاد / راهکار</label><textarea id="i-solution" class="textarea" maxlength="4000" rows="7" required></textarea></div>
+            <div class="field field--wide"><label for="i-method">روش اجرا</label><textarea id="i-method" class="textarea" maxlength="3000" rows="6" required></textarea></div>
+            <div class="field field--wide"><label for="i-outcome">دستاورد مورد انتظار</label><textarea id="i-outcome" class="textarea" maxlength="2000" rows="5" required></textarea></div>
+            <div class="field field--wide"><label for="i-resources">منابع یا امکانات موردنیاز</label><textarea id="i-resources" class="textarea" maxlength="2000" rows="4"></textarea></div>
+            <div class="privacy-box field--wide placeholder-note" style="margin:0">کد ملی و شمارهٔ تماس فقط برای اجرای این فراخوان و پیگیری ایده استفاده می‌شوند، در هیچ صفحهٔ عمومی نمایش داده نمی‌شوند و فقط مدیران مجاز به آن‌ها دسترسی دارند.</div>
+            <label class="check-line field--wide"><input id="i-consent" type="checkbox"> <span>متوجه شدم و با استفادهٔ اطلاعاتم برای این فراخوان موافقم.</span></label>
+            <p id="idea-error" class="form-error field--wide" role="alert" hidden></p>
+            <button class="btn btn--navy field--wide" type="submit">بازبینی اطلاعات</button>
+          </form>
+        </div>
+
+        <div id="idea-step-review" class="card" hidden>
+          <h2 style="margin:0 0 12px;color:var(--ink-navy);font-size:20px">بازبینی پیش از ثبت</h2>
+          <dl id="idea-review" class="review"></dl>
+          <p id="idea-send-error" class="form-error" role="alert" hidden style="margin-top:14px"></p>
+          <div class="btn-row" style="justify-content:flex-start;margin-top:18px">
+            <button id="idea-send" class="btn btn--red" type="button">ثبت نهایی ایده</button>
+            <button id="idea-edit" class="btn btn--soft" type="button">بازگشت و ویرایش</button>
+          </div>
+        </div>
+
+        <div id="idea-step-done" class="card success" hidden role="status">
+          <h2 style="margin:0;color:var(--ok)">ایدهٔ شما با موفقیت ثبت شد</h2>
+          <p>کد پیگیری شما:</p>
+          <div id="idea-tracking" class="success__code"></div>
+          <p class="note" style="color:var(--muted)">زمان ثبت: <span id="idea-when"></span><br>این کد را نگه دارید؛ برای پیگیری ایده لازم است.</p>
+          <a class="btn btn--soft" href="challenges.html">بازگشت به چالش‌ها</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="assets/data/content.js?v=3"></script>
+  <script src="assets/js/layout.js?v=3"></script>
+  <script src="assets/js/portal.js?v=3"></script>
+  <script src="assets/js/pages.js?v=3"></script>
+
+  <script src="assets/js/fx.js?v=3" defer></script>
+</body>
+</html>

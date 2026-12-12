@@ -4,40 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#142b63">
+  <meta name="theme-color" content="#0d1b45">
   <title>اخبار و اطلاعیه‌ها | روابط عمومی منطقه ایلام</title>
   <link rel="preload" href="assets/fonts/IRANSans_Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=1">
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/portal.css?v=3">
 </head>
 <body>
   <header id="site-header"></header>
-
   <main>
-    <section class="hero hero--page">
+    <section class="hero hero--page" data-scroll>
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="hero__eyebrow">روابط عمومی منطقه ایلام</p>
-        <h1>اخبار و اطلاعیه‌ها</h1>
-        <p>خبرها و اطلاعیه‌های رسمی منطقه دربارهٔ توزیع فرآورده‌ها، برنامه‌ها و رویدادها.</p>
+        <div class="hero__body">
+          <p class="eyebrow">روابط عمومی منطقه ایلام</p>
+          <h1>اخبار و اطلاعیه‌ها</h1>
+          <p class="lead">خبرها و اطلاعیه‌های رسمی منطقه دربارهٔ توزیع فرآورده‌ها، برنامه‌ها و رویدادها.</p>
+        </div>
       </div>
     </section>
-
-    <section class="section">
+    <section class="section" data-scroll>
       <div class="wrap">
         <p class="placeholder-note">موارد این صفحه نمونه‌اند و پیش از انتشار عمومی با خبرها و اطلاعیه‌های رسمی منطقه جایگزین می‌شوند.</p>
-        <div class="btn-row" style="margin-bottom:18px">
-          <button class="btn btn--primary" type="button" data-news-filter="all">همه</button>
-          <button class="btn btn--soft" type="button" data-news-filter="news">اخبار</button>
-          <button class="btn btn--soft" type="button" data-news-filter="notice">اطلاعیه‌ها</button>
+        <div class="btn-row" style="justify-content:flex-start;margin-bottom:18px" role="group" aria-label="فیلتر اخبار">
+          <button class="btn btn--navy" type="button" data-news-filter="all" aria-pressed="true">همه</button>
+          <button class="btn btn--soft" type="button" data-news-filter="news" aria-pressed="false">اخبار</button>
+          <button class="btn btn--soft" type="button" data-news-filter="notice" aria-pressed="false">اطلاعیه‌ها</button>
         </div>
-        <div id="news-all" class="grid grid--2"></div>
+        <div id="news-all" class="grid grid--2" data-reveal></div>
       </div>
     </section>
   </main>
-
   <footer id="site-footer"></footer>
+  <script src="assets/data/content.js?v=3"></script>
+  <script src="assets/js/layout.js?v=3"></script>
+  <script src="assets/js/portal.js?v=3"></script>
+  <script src="assets/js/pages.js?v=3"></script>
 
-  <script src="assets/data/content.js?v=1"></script>
-  <script src="assets/js/layout.js?v=1"></script>
-  <script src="assets/js/pages.js?v=1"></script>
+  <script src="assets/js/fx.js?v=3" defer></script>
 </body>
 </html>
