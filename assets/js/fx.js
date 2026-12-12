@@ -20,6 +20,11 @@
       var r = n.getBoundingClientRect();
       if (r.bottom < -vh || r.top > vh * 2) return;
       var p = reduce ? 0 : ((vh / 2) - (r.top + Math.min(r.height, vh) / 2)) / vh;
+      // قهرمان بالای صفحه: در شروع کاملاً پررنگ است و فقط هنگام خارج‌شدن از صفحه محو می‌شود
+      if (!reduce && n.classList.contains("hero")) {
+        var startBottom = Math.min(r.bottom + window.scrollY, vh * 0.6);
+        p = Math.max(0, (startBottom - r.bottom) / vh);
+      }
       var inn = reduce ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7)));
       n.style.setProperty("--p", p.toFixed(4));
       n.style.setProperty("--in", inn.toFixed(4));

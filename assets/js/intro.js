@@ -37,6 +37,15 @@
 
   nodes.forEach(function (n) { n.setAttribute("tabindex", "-1"); n.setAttribute("aria-hidden", "true"); });
 
+  /* تا وقتی ورودی باز است، بخش‌های پشت آن با Tab در دسترس نباشند */
+  function lockBackground(on) {
+    [].forEach.call(body.children, function (n) {
+      if (n === intro || n.tagName === "SCRIPT") return;
+      if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert");
+    });
+  }
+  lockBackground(true);
+
   body.classList.add("intro-play");
   body.style.overflow = "hidden";
   if (brand) brand.style.visibility = "hidden";
@@ -104,6 +113,7 @@
   function finish() {
     intro.classList.add("is-done");
     intro.setAttribute("aria-hidden", "true");
+    lockBackground(false);
     body.style.overflow = "";
     if (brand) brand.style.visibility = "";
     body.classList.remove("intro-play");

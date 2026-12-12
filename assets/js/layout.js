@@ -38,7 +38,7 @@
     hdr.className = "site-header";
     var w = el("div", { "class": "wrap" });
     var brand = el("a", { "class": "brand", href: "index.html" });
-    brand.appendChild(el("img", { id: "brand-logo", src: "assets/img/logo.png", alt: "نشان شرکت ملی پخش فرآورده‌های نفتی ایران", width: "46", height: "46" }));
+    brand.appendChild(el("img", { id: "brand-logo", src: "assets/img/logo-180.png", alt: "نشان شرکت ملی پخش فرآورده‌های نفتی ایران", width: "46", height: "46" }));
     var bt = el("span", { "class": "brand__text" });
     bt.appendChild(el("span", { "class": "brand__org" }, S.ORG || ""));
     bt.appendChild(el("span", { "class": "brand__unit" }, S.UNIT || ""));
@@ -75,8 +75,9 @@
     c2.appendChild(ul);
     var c3 = el("div"); c3.appendChild(el("h4", null, "شماره‌های اضطراری"));
     var ul2 = el("ul");
-    [["آتش‌نشانی", "۱۲۵"], ["اورژانس", "۱۱۵"], ["اورژانس گاز", "۱۹۴"]].forEach(function (p) {
-      var li = el("li", null, p[0] + ": "); li.appendChild(el("b", null, p[1])); ul2.appendChild(li);
+    [["آتش‌نشانی", "۱۲۵", "125"], ["اورژانس", "۱۱۵", "115"], ["اورژانس گاز", "۱۹۴", "194"]].forEach(function (p) {
+      var li = el("li"), a = el("a", { href: "tel:" + p[2] }, p[0] + ": ");
+      a.appendChild(el("b", null, p[1])); li.appendChild(a); ul2.appendChild(li);
     });
     c3.appendChild(ul2);
     fw.appendChild(c1); fw.appendChild(c2); fw.appendChild(c3);

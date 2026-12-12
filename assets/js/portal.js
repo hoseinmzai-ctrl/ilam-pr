@@ -91,7 +91,7 @@
       filters.appendChild(b);
     });
   }
-  renderAchievements("ach-showcase", 4);
+  renderAchievements("ach-showcase", 3);
   renderAchievements("ach-all", 0);
 
   /* ---------- چالش‌ها ---------- */
@@ -196,6 +196,34 @@
     t.parentNode.appendChild(c);
     function upd() { c.textContent = fa(t.value.length) + " / " + fa(t.getAttribute("maxlength")); }
     t.addEventListener("input", upd); upd();
+    if (t.required) {
+      var h = el("p", { "class": "field-hint", id: t.id + "-hint" }, "دست‌کم " + fa(20) + " نویسه (یکی دو جمله)");
+      t.parentNode.insertBefore(h, t); t.setAttribute("aria-describedby", h.id);
+    }
+  });
+
+  /* پیش‌نویس: فقط متن ایده در همین مرورگر؛ نام، کد ملی و شمارهٔ تماس هرگز ذخیره نمی‌شوند */
+  var DRAFT = "portal_idea_draft", DRAFT_IDS = ["i-topic", "i-title", "i-problem", "i-solution", "i-method", "i-outcome", "i-resources"];
+  function dropDraft() { try { localStorage.removeItem(DRAFT); } catch (e) { /* ignore */ } $("idea-draft").hidden = true; }
+  function saveDraft() {
+    var d = {}, any = false;
+    DRAFT_IDS.forEach(function (id) { d[id] = $(id).value; if (id !== "i-topic" && d[id].trim()) any = true; });
+    try { if (any) localStorage.setItem(DRAFT, JSON.stringify(d)); else localStorage.removeItem(DRAFT); } catch (e) { /* ignore */ }
+  }
+  (function () {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) { d = null; }
+    if (!d || typeof d !== "object") return;
+    DRAFT_IDS.forEach(function (id) {
+      if (typeof d[id] !== "string" || (id === "i-topic" && (sel.value || !challengeById(d[id])))) return;
+      $(id).value = d[id]; $(id).dispatchEvent(new Event("input"));
+    });
+    $("idea-draft").hidden = false;
+  })();
+  DRAFT_IDS.forEach(function (id) { $(id).addEventListener(id === "i-topic" ? "change" : "input", saveDraft); });
+  $("idea-draft-clear").addEventListener("click", function () {
+    DRAFT_IDS.forEach(function (id) { if (id !== "i-topic") { $(id).value = ""; $(id).dispatchEvent(new Event("input")); } });
+    dropDraft(); $("i-title").focus();
   });
 
   if (!U.live()) $("idea-mode").hidden = false;
@@ -271,7 +299,7 @@
       if (r && r.ok && r.tracking) {
         $("idea-tracking").textContent = r.tracking;
         $("idea-when").textContent = r.when || "";
-        form.reset(); step(2);
+        form.reset(); dropDraft(); step(2);
       } else {
         err.textContent = (r && r.error === "INVALID") ? "برخی اطلاعات از نظر سرور معتبر نیست؛ آن‌ها را بازبینی کنید." :
           (r && r.error === "CLOSED") ? "مهلت ثبت ایده به پایان رسیده یا هنوز آغاز نشده است." : "ثبت ایده ممکن نشد؛ دوباره تلاش کنید.";
