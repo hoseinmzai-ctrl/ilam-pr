@@ -14,6 +14,9 @@
     ["events.html", "رویدادها"],
     ["contact.html", "ارتباط با ما"]
   ];
+  // فعلاً پنهان از منو (برای نمایش دوباره، از این فهرست حذف شوند)
+  var HIDDEN = ["news.html", "fuel.html", "safety.html", "events.html"];
+  NAV = NAV.filter(function (n) { return HIDDEN.indexOf(n[0]) < 0; });
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (here === "idea.html") here = "challenges.html";
   if (here === "contest.html") here = "contests.html";
