@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d1b45">
+  <title>پنل مدیران | روابط عمومی منطقه ایلام</title>
+  <link rel="preload" href="assets/fonts/IRANSans_Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/portal.css?v=3">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero hero--page" data-scroll>
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero__body">
+          <p class="eyebrow">دسترسی محدود</p>
+          <h1 id="page-title">پنل مدیران</h1>
+          <p class="lead">مرور ایده‌های ثبت‌شده، خروجی PDF، و نتایج و قرعه‌کشی مسابقات فناورانه.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-scroll>
+      <div class="wrap">
+        <div id="a-mode" class="mode-banner" hidden><b>حالت آزمایشی:</b> سرور پورتال هنوز متصل نشده است؛ ورود به پنل پس از اتصال فعال می‌شود.</div>
+        <form id="a-login" class="card" style="max-width:460px;margin:0 auto" novalidate>
+          <h3>ورود مدیران</h3>
+          <div class="field" style="margin:12px 0"><label for="a-pass">رمز ورود</label><input id="a-pass" class="input" type="password" autocomplete="current-password"></div>
+          <p id="a-error" class="form-error" role="alert" hidden></p>
+          <button id="a-enter" class="btn btn--navy" type="submit" style="width:100%">ورود</button>
+          <p class="form-note" style="margin-top:10px">رمز فقط در سرور بررسی می‌شود.</p>
+        </form>
+
+        <div id="a-panel" hidden>
+          <div class="admin-actions" style="justify-content:space-between">
+            <div class="tabs" role="tablist">
+              <button class="btn btn--navy" type="button" role="tab" aria-selected="true" data-tab="tab-ideas">ایده‌ها</button>
+              <button class="btn btn--soft" type="button" role="tab" aria-selected="false" data-tab="tab-contests">مسابقات</button>
+            </div>
+            <button id="a-logout" class="btn btn--soft" type="button">خروج</button>
+          </div>
+
+          <div id="tab-ideas" role="tabpanel">
+            <div class="admin-toolbar">
+              <input id="f-q" class="input" type="search" placeholder="جست‌وجو در عنوان، نام یا کد پیگیری…" aria-label="جست‌وجو">
+              <select id="f-topic" class="select" aria-label="موضوع"><option value="">همهٔ موضوع‌ها</option></select>
+              <input id="f-from" class="input" type="date" aria-label="از تاریخ" title="از تاریخ">
+              <input id="f-to" class="input" type="date" aria-label="تا تاریخ" title="تا تاریخ">
+            </div>
+            <div class="admin-actions">
+              <button id="f-search" class="btn btn--navy" type="button">اعمال فیلتر</button>
+              <button id="pdf-all" class="btn btn--red" type="button">PDF تجمیعی (نتایج فعلی)</button>
+              <button id="pdf-each" class="btn btn--soft" type="button">PDF جداگانهٔ هر ایده</button>
+              <span id="i-status" class="pill"></span>
+              <span id="pdf-status" class="pill"></span>
+              <a id="pdf-folder" class="btn btn--soft" target="_blank" rel="noopener" hidden>پوشهٔ خصوصی PDFها در Drive</a>
+            </div>
+            <div class="table-wrap"><table class="table"><thead><tr><th>کد پیگیری</th><th>زمان ثبت</th><th>موضوع</th><th>عنوان ایده</th><th>ثبت‌کننده</th><th></th></tr></thead><tbody id="i-body"></tbody></table></div>
+          </div>
+
+          <div id="tab-contests" role="tabpanel" hidden>
+            <div class="admin-actions">
+              <select id="c-select" class="select" aria-label="مسابقه"></select>
+              <span id="c-open-pill" class="pill"></span><span id="c-ready-pill" class="pill"></span><span id="c-draw-pill" class="pill"></span>
+            </div>
+            <div class="admin-actions">
+              <button id="c-toggle" class="btn btn--navy" type="button">باز کردن ثبت‌نام</button>
+              <button id="c-draw" class="btn btn--red" type="button">قرعه‌کشی بین هم‌امتیازها</button>
+              <span id="c-status" class="pill"></span>
+            </div>
+            <div class="table-wrap"><table class="table"><thead><tr><th>رتبه</th><th>نام</th><th>کد</th><th>تماس</th><th>نمره</th><th>مدت (ثانیه)</th></tr></thead><tbody id="c-body"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="a-dialog" class="modal" aria-labelledby="a-dialog-title">
+      <button id="a-dialog-close" class="modal__close" type="button">بستن ✕</button>
+      <div id="a-dialog-body" class="modal__body" style="padding-top:56px"></div>
+    </dialog>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="assets/data/content.js?v=3"></script>
+  <script src="assets/js/layout.js?v=3"></script>
+  <script src="assets/js/portal.js?v=3"></script>
+  <script src="assets/js/pages.js?v=3"></script>
+  <script src="assets/js/admin.js?v=3"></script>
+  <script src="assets/js/fx.js?v=3" defer></script>
+</body>
+</html>

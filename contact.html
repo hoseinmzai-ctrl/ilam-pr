@@ -4,31 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#142b63">
+  <meta name="theme-color" content="#0d1b45">
   <title>ارتباط با ما | روابط عمومی منطقه ایلام</title>
   <link rel="preload" href="assets/fonts/IRANSans_Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=1">
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/portal.css?v=3">
 </head>
 <body>
   <header id="site-header"></header>
-
   <main>
-    <section class="hero hero--page">
+    <section class="hero hero--page" data-scroll>
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="hero__eyebrow">روابط عمومی منطقه ایلام</p>
-        <h1>ارتباط با ما</h1>
-        <p>برای پرسش، پیشنهاد یا پیگیری، از راه‌های زیر با روابط عمومی منطقه در تماس باشید.</p>
+        <div class="hero__body">
+          <p class="eyebrow">روابط عمومی منطقه ایلام</p>
+          <h1>ارتباط با ما</h1>
+          <p class="lead">برای پرسش، پیشنهاد یا پیگیری، از راه‌های زیر با روابط عمومی منطقه در تماس باشید.</p>
+        </div>
       </div>
     </section>
-
-    <section class="section">
+    <section class="section" data-scroll>
       <div class="wrap grid grid--2">
-        <div class="card">
+        <div class="card" data-reveal>
           <h3>راه‌های تماس</h3>
           <p class="placeholder-note" style="margin-top:10px">اطلاعات زیر نمونه است و پیش از انتشار عمومی با اطلاعات رسمی جایگزین می‌شود.</p>
           <ul id="contact-list" class="contact-list"></ul>
         </div>
-        <div class="card">
+        <div class="card" data-reveal style="--d:.15">
           <h3>شماره‌های اضطراری</h3>
           <p style="margin-bottom:12px">در صورت بوی گاز، آتش‌سوزی یا مسمومیت، بی‌درنگ با این شماره‌ها تماس بگیرید.</p>
           <ul class="contact-list">
@@ -39,12 +43,31 @@
         </div>
       </div>
     </section>
+    <section class="section section--white" data-scroll id="feedback">
+      <div class="wrap" style="max-width:820px">
+        <div class="section__head"><h2>ثبت پیشنهاد، شکایت یا پرسش</h2></div>
+        <form id="feedback-form" class="form card" novalidate>
+          <p class="notice field--wide" data-status hidden></p>
+          <div class="field"><label for="fb-type">نوع پیام</label>
+            <select id="fb-type" class="select"><option>پیشنهاد</option><option>شکایت</option><option>پرسش</option><option>قدردانی</option></select></div>
+          <div class="field"><label for="fb-name">نام (اختیاری)</label><input id="fb-name" class="input" maxlength="60" autocomplete="name"></div>
+          <div class="field field--wide"><label for="fb-phone">شمارهٔ تماس برای پیگیری (اختیاری)</label><input id="fb-phone" class="input" inputmode="tel" maxlength="20" dir="ltr" autocomplete="tel"></div>
+          <div class="field field--wide"><label for="fb-message">متن پیام</label><textarea id="fb-message" class="textarea" maxlength="2000"></textarea></div>
+          <label class="check-line field--wide"><input id="fb-consent" type="checkbox"> <span>اطلاعاتم فقط برای پیگیری همین پیام استفاده شود.</span></label>
+          <p id="fb-error" class="form-error field--wide" role="alert" hidden></p>
+          <p id="fb-ok" class="form-ok field--wide" role="status" hidden></p>
+          <button id="fb-send" class="btn btn--navy field--wide" type="submit">ارسال پیام</button>
+          <p class="form-note field--wide">پس از ثبت، برای هر پیام کد رهگیری صادر می‌شود.</p>
+        </form>
+      </div>
+    </section>
   </main>
-
   <footer id="site-footer"></footer>
+  <script src="assets/data/content.js?v=3"></script>
+  <script src="assets/js/layout.js?v=3"></script>
+  <script src="assets/js/portal.js?v=3"></script>
+  <script src="assets/js/pages.js?v=3"></script>
 
-  <script src="assets/data/content.js?v=1"></script>
-  <script src="assets/js/layout.js?v=1"></script>
-  <script src="assets/js/pages.js?v=1"></script>
+  <script src="assets/js/fx.js?v=3" defer></script>
 </body>
 </html>
