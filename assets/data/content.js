@@ -15,7 +15,7 @@ window.SITE = {
 
   // نشانی سرور پورتال (Apps Script) برای ثبت ایده، مسابقات فناورانه و پنل مدیران.
   // تا خالی است: فرم‌ها در «حالت آزمایشی» می‌مانند، هیچ داده‌ای ارسال نمی‌شود و پیام موفقیت نمایش داده نمی‌شود.
-  PORTAL_ENDPOINT: "",
+  PORTAL_ENDPOINT: "https://script.google.com/macros/s/AKfycbyP9xqdM9KMleqdTKbuWMCVjt0NgWZdn4cWnEKstTrwHkF_suBFffQfzE0fq1mHsa_q_g/exec",
 
   // دستاوردها و اقدامات منطقه (برای نمایشگاه). هر مورد:
   // { id, title, category, summary, details, image: "assets/img/achievements/x.jpg", video: "assets/video/x.mp4" }
