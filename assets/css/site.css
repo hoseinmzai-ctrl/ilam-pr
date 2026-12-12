@@ -23,7 +23,8 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
 .prose, .card p, .lead, .chapter__text, .note, .tip p, .alert li, .alert p, .faq__a, .timeline p, .form-note { font-family: var(--text); font-weight: 400; }
-:focus-visible { outline: 3px solid #ffd9a8; outline-offset: 3px; border-radius: 8px; }
+/* حلقهٔ دورنگ: سرمه‌ای روی زمینهٔ روشن و هلویی روی زمینهٔ تیره دیده می‌شود */
+:focus-visible { outline: 3px solid #ffd9a8; outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 3px #0d1b45 !important; }
 
 /* نوار پیش‌نمایش */
 .preview-bar { position: relative; z-index: 40; background: var(--gold-soft); color: #6d4e14; font-size: 13px; text-align: center; padding: 6px 12px; }
@@ -83,7 +84,7 @@ img { max-width: 100%; }
 .chapter__title { margin: 0 0 10px; font-size: clamp(24px, 3.8vw, 40px); line-height: 1.5; }
 .chapter__text { margin: 0; max-width: 640px; color: #d6def3; font-size: clamp(15px, 1.8vw, 18px); line-height: 2.1; }
 .chapter .kicker, .section .kicker { margin: 0 0 6px; font-size: 14px; color: #ffb4ab; }
-.section .kicker { color: var(--red); }
+.section .kicker { color: #c41c14; }
 [data-reveal] {
   --k: clamp(0, calc(var(--in) * 1.5 - var(--d, 0)), 1);
   opacity: var(--k);
@@ -109,7 +110,7 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
 .section--white { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section__head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
 .section__head h2 { margin: 0; color: var(--ink-navy); font-size: clamp(21px, 3vw, 28px); }
-.section__head a { text-decoration: none; }
+.section__head a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .grid { display: grid; gap: 16px; }
 .grid--4 { grid-template-columns: repeat(4, 1fr); } .grid--3 { grid-template-columns: repeat(3, 1fr); } .grid--2 { grid-template-columns: repeat(2, 1fr); }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(201,163,90,.18); padding: 22px; position: relative; color: var(--ink); }
@@ -167,7 +168,7 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
 
 /* جدول جایگاه‌ها */
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-.input, .select, .textarea { font: inherit; font-size: 15px; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fffdf9; outline: none; min-height: 46px; }
+.input, .select, .textarea { font: inherit; font-size: 16px; color: var(--ink); border: 1.5px solid #8c8577; border-radius: 14px; padding: 10px 14px; background: #fffdf9; outline: none; min-height: 46px; }
 .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(30,60,150,.12); }
 .toolbar .input { flex: 1; min-width: 200px; }
 .input:disabled, .select:disabled, .textarea:disabled { background: #f1ede5; color: #9a9488; border-style: dashed; cursor: not-allowed; }
@@ -214,7 +215,7 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
 .site-footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; padding-top: 36px; padding-bottom: 26px; }
 .site-footer h4 { color: #fff; margin: 0 0 8px; font-size: 15px; }
 .site-footer p { font-family: var(--text); font-weight: 400; margin: 0; line-height: 2; }
-.site-footer a { color: #c3cde8; text-decoration: none; } .site-footer a:hover { color: #fff; }
+.site-footer a { color: #c3cde8; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; } .site-footer a:hover { color: #fff; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; line-height: 2.1; }
 .site-footer__bottom { border-top: 1px solid rgba(255,255,255,.08); text-align: center; padding: 12px; font-size: 12.5px; color: #8f9cc4; }
 
@@ -245,7 +246,8 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
   .feature { padding: 22px; }
   .chapter--ilam { min-height: 70vh; }
 }
-@media (max-width: 380px) { .brand__text { display: none; } }
+/* نام سازمان در موبایل هم دیده شود (در دو خط) */
+@media (max-width: 560px) { .brand__org { white-space: normal; line-height: 1.5; } .site-header .wrap { padding: 6px 16px; gap: 10px; } .nav-toggle { flex: none; } }
 
 /* کاهش حرکت */
 @media (prefers-reduced-motion: reduce) {
@@ -256,3 +258,5 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
   .btn, .card--link { transition: none; }
 }
 body.no-motion [data-reveal] { opacity: 1; transform: none; }
+@media (max-width: 760px), (pointer: coarse) { .site-footer a { min-height: 44px; min-width: 44px; } }
+.contact-list a[href^="tel:"] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }

@@ -176,7 +176,7 @@ body.nav-reveal .nav a { opacity: 1; transform: none; transition: opacity .35s e
 /* در حین آزمون، قهرمان و جلوه‌ها پنهان می‌شوند تا صفحهٔ سؤال آرام و خوانا باشد */
 body.quiz-mode .hero, body.quiz-mode .preview-bar { display: none; }
 body.quiz-mode main { padding-top: 10px; }
-[tabindex="-1"]:focus { outline: none; }
+[tabindex="-1"]:focus { outline: none; box-shadow: none !important; }
 
 /* ---------- ورودی: بیرون‌آمدن بخش‌ها از دل نشان ---------- */
 .js .intro { perspective: 1200px; overflow: hidden; }
@@ -233,3 +233,13 @@ body.quiz-mode main { padding-top: 10px; }
 .intro.is-compact .burst__node span:not(.burst__icon) { display: none; }
 .intro.is-compact .burst__node b { font-size: 13.5px; }
 .intro.is-compact .burst__icon { width: 36px; height: 36px; }
+
+/* ---------- فرم ایده: راهنما، فیلد اجباری و پیش‌نویس ---------- */
+.req { color: #c41c14; }
+.field-hint { margin: 0; font-family: var(--text); font-weight: 400; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.draft-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; background: var(--blue-soft); color: var(--navy); font-size: 14px; }
+.draft-bar[hidden] { display: none; }
+/* نوشته‌های نمودار مسیر در موبایل خوانا بمانند */
+@media (max-width: 560px) { .lightpath { overflow: visible; } .lightpath text { font-size: 38px; } .lightpath circle { r: 14px; } }
+/* سه کارت ویترین: در تبلت هم یک ردیف کامل */
+@media (min-width: 561px) and (max-width: 900px) { #ach-showcase { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
