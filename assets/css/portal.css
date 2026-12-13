@@ -287,3 +287,34 @@ body.quiz-mode main { padding-top: 10px; }
 @media (max-width: 760px) {
   .ideas.is-3d .ideas__cap { flex-direction: column; align-items: stretch; justify-content: space-between; min-height: 154px; gap: 10px; padding: 14px 16px; }
 }
+
+/* ---------- صحنهٔ سه‌بعدی ابتدای صفحهٔ اصلی (assets/js/hero3d.js) ---------- */
+.hero__stage { display: none; }
+.hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.hero--home.is-3d .hero__glow { display: none; }
+.hero--home.is-3d .wrap { max-width: 1320px; }
+.hero--home.is-3d .hero__stage { display: block; }
+.hero--home.is-3d .hero__body { max-width: none; padding: 24px 0 18px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr auto auto; column-gap: 24px; min-height: calc(100vh - 70px); min-height: calc(100svh - 70px); }
+.hero--home.is-3d .hero__body::before { inset: 4% -8% 22% 44%; background: radial-gradient(closest-side, rgba(10,20,56,.78), rgba(10,20,56,.4) 60%, transparent); }
+.hero--home.is-3d :is(.eyebrow, h1, .lead) { grid-column: 1; text-align: right; }
+.hero--home.is-3d .eyebrow { grid-row: 2; font-size: 16px; }
+.hero--home.is-3d h1 { grid-row: 3; font-size: clamp(32px, 3.9vw, 60px); line-height: 1.45; text-shadow: 0 4px 28px rgba(6,13,40,.9); }
+.hero--home.is-3d .lead { grid-row: 4; margin: 0; max-width: 560px; text-shadow: 0 2px 14px rgba(6,13,40,.95); color: #e4eaf9; }
+.hero--home.is-3d .hero__stage { grid-column: 2; grid-row: 1 / 6; min-height: 420px; }
+.hero--home.is-3d .paths { grid-column: 1 / -1; grid-row: 6; margin-top: 12px; gap: 18px; }
+.hero--home.is-3d .path { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; padding: 18px 20px; background: linear-gradient(135deg, rgba(32,54,122,.8), rgba(13,27,69,.8)); border-color: rgba(255,214,150,.28); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.14); }
+.hero--home.is-3d .path .icon { grid-row: 1 / 3; width: 54px; height: 54px; background: linear-gradient(145deg, #ffc766, #e2702a); color: #14224f; }
+.hero--home.is-3d .path b { margin: 0; }
+.hero--home.is-3d .path > span:last-child { grid-column: 2; }
+.hero--home.is-3d .path:hover, .hero--home.is-3d .path:focus-visible { border-color: #ffcf7d; transform: translateY(-6px); box-shadow: 0 30px 60px -26px rgba(255,160,50,.55), inset 0 1px 0 rgba(255,255,255,.2); }
+.hero--home.is-3d .scroll-hint { grid-column: 1 / -1; grid-row: 7; margin-top: 14px; height: 36px; }
+@media (max-width: 959px) {
+  .hero--home.is-3d .hero__body { display: block; padding: 22px 0 26px; min-height: 0; }
+  .hero--home.is-3d .hero__body::before { inset: 0 -20px auto; height: 300px; }
+  .hero--home.is-3d :is(.eyebrow, h1, .lead) { text-align: center; }
+  .hero--home.is-3d h1 { font-size: clamp(25px, 6.6vw, 44px); margin-top: 0; }
+  .hero--home.is-3d .lead { margin: 0 auto; font-size: 15px; line-height: 1.95; }
+  .hero--home.is-3d .hero__stage { height: clamp(330px, 88vw, 480px); min-height: 0; margin: 6px -20px 0; }
+  .hero--home.is-3d .path { padding: 14px 16px; }
+}
+@media (min-width: 960px) { body.has-hero3d .site-header .wrap { max-width: 1320px; } }
