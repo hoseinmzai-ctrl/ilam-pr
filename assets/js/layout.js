@@ -38,7 +38,7 @@
     hdr.className = "site-header";
     var w = el("div", { "class": "wrap" });
     var brand = el("a", { "class": "brand", href: "index.html" });
-    brand.appendChild(el("img", { id: "brand-logo", src: "assets/img/logo-180.png", alt: "نشان شرکت ملی پخش فرآورده‌های نفتی ایران", width: "46", height: "46" }));
+    brand.appendChild(el("img", { id: "brand-logo", src: "assets/img/logo-ilam-180.png", alt: "نشان روابط عمومی شرکت ملی پخش فرآورده‌های نفتی ایران، منطقه ایلام", width: "52", height: "52" }));
     var bt = el("span", { "class": "brand__text" });
     bt.appendChild(el("span", { "class": "brand__org" }, S.ORG || ""));
     bt.appendChild(el("span", { "class": "brand__unit" }, S.UNIT || ""));
