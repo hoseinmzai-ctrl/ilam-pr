@@ -113,7 +113,7 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
 .grid { display: grid; gap: 16px; }
 .grid--4 { grid-template-columns: repeat(4, 1fr); } .grid--3 { grid-template-columns: repeat(3, 1fr); } .grid--2 { grid-template-columns: repeat(2, 1fr); }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(201,163,90,.18); padding: 22px; position: relative; color: var(--ink); }
-.card h3 { margin: 0 0 6px; color: var(--ink-navy); font-size: 17px; line-height: 1.7; }
+.card h3, .card .h3 { margin: 0 0 6px; font-weight: 700; color: var(--ink-navy); font-size: 17px; line-height: 1.7; }
 .card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 2; }
 .card--link { display: block; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .card--link:hover { transform: translateY(-3px); box-shadow: 0 24px 52px -26px rgba(13,27,69,.55); }
@@ -148,11 +148,11 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
 /* ایمنی */
 .tips { display: grid; gap: 12px; margin-top: 12px; }
 .tip { display: flex; gap: 14px; align-items: flex-start; }
-.tip__num { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); font-size: 15px; }
+.tip__num { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--red-soft); color: #b81c13; font-size: 15px; }
 .tip p { margin: 0; color: var(--ink); font-size: 15px; line-height: 2; }
 .alert { border-radius: 18px; padding: 18px 20px; background: var(--red-soft); border: 1px solid #f6c3b8; color: #7a1d10; }
 .alert--gold { background: #fff6e0; border-color: #ecd49a; color: #6d4e14; }
-.alert h3 { margin: 0 0 6px; color: #a3271a; font-size: 17px; } .alert--gold h3 { color: #8a6420; }
+.alert h3, .alert .h3 { margin: 0 0 6px; color: #a3271a; font-size: 17px; font-weight: 700; } .alert--gold h3, .alert--gold .h3 { color: #8a6420; }
 .alert ul { margin: 0; padding-inline-start: 20px; line-height: 2; }
 .check { display: grid; gap: 14px; }
 .check__q { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
@@ -175,6 +175,7 @@ a.glass:hover { border-color: rgba(255,180,171,.6); }
 .table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 620px; }
 .table th { background: var(--blue-soft); color: var(--ink-navy); padding: 11px 12px; text-align: right; position: sticky; top: 0; }
 .table td { padding: 11px 12px; border-top: 1px solid var(--line); font-family: var(--text); font-weight: 400; }
+.table :is(th, td):first-child { padding-inline-start: 18px; } .table :is(th, td):last-child { padding-inline-end: 18px; }
 .table td:first-child { font-family: var(--font); font-weight: 700; }
 
 /* پرسش‌های پرتکرار */
