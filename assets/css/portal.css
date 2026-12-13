@@ -357,3 +357,14 @@ body.quiz-mode main { padding-top: 10px; }
 .intro:not(.is-kbd) .intro__logo:focus-visible, .intro.is-3d:not(.is-risen) .intro__logo:focus-visible { outline: none; box-shadow: none !important; }
 .intro.is-3d:not(.is-risen) :is(.intro__text, .intro__skip) { animation: none; opacity: 0; }
 .intro.is-wait :is(.intro__plate, .intro__text, .intro__skip) { animation: none; opacity: 0; }
+
+/* ---------- نسخهٔ کوچک مدل چالش‌ها در سربرگ صفحهٔ چالش‌ها ---------- */
+.ideas--mini.is-3d { position: absolute; left: 0; top: 6px; bottom: 20px; width: 44%; z-index: 1; }
+.ideas--mini.is-3d .ideas__view { width: 100%; height: 100%; margin: 0; overflow: visible; }
+.ideas--mini .ideas__num { min-width: 22px; height: 22px; font-size: 12px; }
+.ideas--mini .ideas__num.is-on { min-width: 27px; height: 27px; font-size: 14px; }
+.hero--ideas .ideas.is-3d + .hero__body { max-width: 54%; }
+@media (max-width: 860px) {
+  .ideas--mini.is-3d { position: relative; width: auto; height: 230px; margin-top: 10px; }
+  .hero--ideas .ideas.is-3d + .hero__body { max-width: none; padding: 6px 0 34px; }
+}
