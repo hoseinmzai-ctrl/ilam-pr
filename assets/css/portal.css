@@ -421,13 +421,13 @@ body.quiz-mode main { padding-top: 10px; }
 /* ---------- زمان‌سنج رسمی مسابقه (assets/js/contest-timer.js) ---------- */
 
 #tech-list > * { min-width: 0; }
-.ctimer { margin: 16px 0 18px; border: 1px solid #cfd6e6; border-radius: 10px; overflow: hidden; background: #fff; text-align: center; color: var(--ink-navy); }
-.ctimer__cap { background: var(--ink-navy); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.7; padding: 8px 14px; }
-.ctimer__row { display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 0 12px; }
+.ctimer { max-width: 300px; margin: 10px 0 14px; border: 1px solid #cfd6e6; border-radius: 8px; overflow: hidden; background: #fff; text-align: center; color: var(--ink-navy); }
+.ctimer__cap { background: var(--ink-navy); color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.7; padding: 3px 10px; }
+.ctimer__row { direction: ltr; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 0 5px; }
 .ctimer__cell + .ctimer__cell { border-inline-start: 1px solid #dde2ee; }
-.ctimer__cell b { display: block; font-size: clamp(28px, 7.5vw, 36px); font-weight: 800; line-height: 1.35; }
-.ctimer__cell span { display: block; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
-.ctimer__end { border-top: 1px solid #dde2ee; background: #f4f6fb; font-size: 13.5px; line-height: 1.8; padding: 7px 14px; color: var(--muted); text-wrap: balance; }
+.ctimer__cell b { display: block; font-size: 21px; font-weight: 800; line-height: 1.35; }
+.ctimer__cell span { display: block; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.ctimer__end { border-top: 1px solid #dde2ee; background: #f4f6fb; font-size: 12px; line-height: 1.7; padding: 3px 8px; color: var(--muted); text-wrap: balance; }
 .ctimer__end b { color: var(--ink-navy); font-weight: 700; }
 .ctimer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ctimer.is-ended .ctimer__cap { background: #a3271a; }
