@@ -297,7 +297,7 @@
     if (!mobile || dt > 0.03) {
       last = now;
       // اگر دستگاه کند است، وضوح کم می‌شود تا حرکت روان بماند
-      if (dt < 0.5 && ++frames > 20) { slow = slow * 0.95 + dt * 0.05; if (frames > 80 && slow > (mobile ? 0.055 : 0.045) && quality > 0.7) { quality *= 0.8; frames = 0; resize(); } }
+      if (dt < 0.2 && ++frames > 20) { slow = slow * 0.95 + dt * 0.05; if (frames > 80 && slow > (mobile ? 0.055 : 0.045) && quality > 0.7) { quality *= 0.8; frames = 0; resize(); } }
       dt = Math.min(dt, 0.1); clock += dt; glow += (boost - glow) * (1 - Math.exp(-dt * 4)); travel += dt * (0.2 + glow * 0.35); yaw += (tYaw - yaw) * (1 - Math.exp(-dt * 3)); pit += (tPit - pit) * (1 - Math.exp(-dt * 3));
       if (mobile) tYaw = Math.sin(clock * 0.25) * 0.08;
       draw();

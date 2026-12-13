@@ -62,7 +62,13 @@
     var nodeW = mobile ? 148 : 210;
     var x = mobile ? Math.min(vw * 0.25, 150) : Math.min(Math.max(vw * 0.3, 330), 560, vw / 2 - nodeW / 2 - 20);
     var y = mobile ? r + Math.min(105, vh * 0.15) : Math.min(Math.max(vh * 0.24, r + 40), 250);
-    var pos = { tr: [x, -y], tl: [-x, -y], br: [x, y], bl: [-x, y] };
+    var up = y, down = y;
+    // صفحهٔ سه‌بعدی: نشان بالاتر است، پس بخش‌های پایین فاصلهٔ بیشتری می‌گیرند
+    if (intro.classList.contains("is-3d")) {
+      if (mobile) { x = Math.min(vw * 0.26, 150); up = Math.min(r + 62, Math.max(r + 20, cy + sr.top - 64)); down = Math.max(r + 120, vh - (cy + sr.top) - 178); }
+      else { x = Math.min(Math.max(vw * 0.35, 330), 640, vw / 2 - nodeW / 2 - 20); up = Math.min(vh * 0.16, cy + sr.top - 105); down = Math.min(vh * 0.37, vh - (cy + sr.top) - 130); }
+    }
+    var pos = { tr: [x, -up], tl: [-x, -up], br: [x, down], bl: [-x, down] };
     nodes.forEach(function (n, i) {
       var p = pos[n.getAttribute("data-pos")] || [0, 0];
       n.style.setProperty("--x", p[0] + "px"); n.style.setProperty("--y", p[1] + "px");

@@ -327,6 +327,7 @@
   var raf = 0, last = 0, visible = false, lost = false;
   function loop(now) {
     raf = 0; if (!visible || document.hidden || lost) return;
+    if (document.body.classList.contains("intro-play")) { last = now; raf = requestAnimationFrame(loop); return; } // پشت صفحهٔ آغازین کاری انجام نشود
     var dt = (now - last) / 1000;
     if (!mobile || dt > 0.03) { last = now; dt = Math.min(dt, 0.06); clock += dt; if (!drag) user *= Math.exp(-dt * 0.5); step(dt); draw(); }
     raf = requestAnimationFrame(loop);

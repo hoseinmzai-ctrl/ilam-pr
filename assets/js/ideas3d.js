@@ -214,6 +214,7 @@
   var raf = 0, last = 0, visible = false, lost = false, hover = false;
   function loop(now) {
     raf = 0; if (!visible || document.hidden || lost) return;
+    if (document.body.classList.contains("intro-play")) { last = now; raf = requestAnimationFrame(loop); return; } // پشت صفحهٔ آغازین کاری انجام نشود
     var dt = (now - last) / 1000;
     if (!mobile || dt > 0.03) {
       last = now; dt = Math.min(dt, 0.06); clock += dt; flash *= Math.exp(-dt * 2.2); sway = Math.sin(clock * 0.3) * 0.07;
