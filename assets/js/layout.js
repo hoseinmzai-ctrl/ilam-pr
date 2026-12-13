@@ -85,7 +85,7 @@
     ftr.appendChild(el("div", { "class": "site-footer__bottom" }, "روابط عمومی شرکت ملی پخش فرآورده‌های نفتی ایران — منطقه ایلام"));
   }
 
-  // «خانه» و نشان سربرگ همیشه صفحهٔ ابتدایی (نشان و بخش‌ها) را از نو نشان می‌دهند
+  // «خانه» و نشان سربرگ همیشه صفحهٔ ابتدایی (نشان و نقشه) را از نو نشان می‌دهند
   document.addEventListener("click", function (e) {
     if (e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href="index.html"]');
