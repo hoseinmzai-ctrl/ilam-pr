@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/img/logo-96.png">
   <link rel="apple-touch-icon" href="assets/img/logo-180.png">
   <link rel="stylesheet" href="assets/css/site.css?v=5">
-  <link rel="stylesheet" href="assets/css/portal.css?v=6">
+  <link rel="stylesheet" href="assets/css/portal.css?v=7">
 </head>
 <body>
   <!-- ورودی تعاملی (فقط با JavaScript و بدون کاهش حرکت) -->
@@ -121,7 +121,11 @@
         <p class="kicker" data-reveal>پل به نوآوری</p>
         <h2 id="bridge-title" class="chapter__title" data-reveal style="--d:.05">چالش‌هایی که منتظر ایدهٔ شما هستند</h2>
         <p class="chapter__text" data-reveal style="--d:.1">هر چالش، موضوعی است که منطقه برای آن ایدهٔ فناورانه دریافت می‌کند. موضوع را بخوانید و ایدهٔ خود را ثبت کنید.</p>
-        <svg id="network" class="network" aria-hidden="true"></svg>
+        <div id="ideas3d" class="ideas">
+          <svg id="network" class="network" aria-hidden="true"></svg>
+          <div class="ideas__view" dir="ltr" aria-hidden="true"><canvas></canvas></div>
+          <div class="ideas__cap"><b></b><a class="btn btn--red" href="challenges.html">مشاهدهٔ چالش و ثبت ایده</a></div>
+        </div>
         <div id="topics" class="topics"></div>
       </div>
     </section>
@@ -166,7 +170,8 @@
   <script src="assets/js/portal.js?v=6"></script>
   <script src="assets/js/pages.js?v=3"></script>
   <script src="assets/js/intro.js?v=5"></script>
-  <script src="assets/js/distribution.js?v=1" defer></script>
+  <script src="assets/js/distribution.js?v=2" defer></script>
+  <script src="assets/js/ideas3d.js?v=1" defer></script>
   <script src="assets/js/fx.js?v=4" defer></script>
 </body>
 </html>
