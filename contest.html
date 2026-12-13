@@ -44,7 +44,7 @@
           </div>
           <div class="card" style="margin-top:16px">
             <h3>شرکت در آزمون</h3>
-            <p>۳۰ سؤال چهارگزینه‌ای؛ هر سؤال ۴۵ ثانیه و سقف کل ۲۵ دقیقه. با انتخاب گزینه، پاسخ ثبت و قفل می‌شود و سؤال بعد خودکار می‌آید؛ بازگشت به سؤال قبلی ممکن نیست.</p>
+            <p><span id="c-rules">سؤال‌ها چهارگزینه‌ای است و برای هر سؤال ۴۵ ثانیه وقت دارید.</span> با انتخاب گزینه، پاسخ ثبت و قفل می‌شود و سؤال بعد خودکار می‌آید؛ بازگشت به سؤال قبلی ممکن نیست.</p>
             <p id="c-status" class="notice" hidden style="margin-top:12px"></p>
             <div class="btn-row" style="justify-content:flex-start;margin-top:14px"><button id="c-go" class="btn btn--red" type="button">شرکت در آزمون</button></div>
           </div>
@@ -57,7 +57,7 @@
             <div class="field"><label for="r-last">نام خانوادگی</label><input id="r-last" class="input" maxlength="40" autocomplete="family-name"></div>
             <div class="field"><label for="r-phone">شمارهٔ تماس (همراه)</label><input id="r-phone" class="input" inputmode="tel" maxlength="11" dir="ltr" placeholder="09xxxxxxxxx" autocomplete="tel"></div>
             <div class="field"><label for="r-code">کد ملی</label><input id="r-code" class="input" inputmode="numeric" maxlength="20" dir="ltr" autocomplete="off"></div>
-            <p class="placeholder-note field--wide" style="margin:0">اطلاعات شما فقط برای برگزاری و اعلام نتیجهٔ این مسابقه استفاده می‌شود. نتیجهٔ هر نفر فقط به خود او نمایش داده می‌شود و رتبه‌بندی کامل فقط در دسترس مدیران است.</p>
+            <p class="placeholder-note field--wide" style="margin:0">اطلاعات شما فقط برای برگزاری و اطلاع‌رسانی به برندگان این مسابقه استفاده می‌شود. نمره و رتبه در پایان آزمون نمایش داده نمی‌شود و فقط در دسترس برگزارکننده است.</p>
             <label class="check-line field--wide"><input id="r-consent" type="checkbox"> <span>متوجه شدم و موافقم.</span></label>
             <p id="r-error" class="form-error field--wide" role="alert" hidden></p>
             <div class="btn-row field--wide" style="justify-content:flex-start">
@@ -69,11 +69,11 @@
 
         <div id="c-quiz" class="card quiz" hidden>
           <div class="quiz-top">
-            <div><span>سؤال</span> <b id="q-num">۱</b> <span>از</span> <b id="q-total">۳۰</b></div>
+            <div><span>سؤال</span> <b id="q-num">۱</b> <span>از</span> <b id="q-total">۱۰</b></div>
             <div id="q-timer" class="qtimer" role="timer"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="19"/><circle id="q-ring" class="ring" cx="22" cy="22" r="19"/></svg><span id="q-sec">۴۵</span></div>
           </div>
           <div class="qprogress" aria-hidden="true"><div id="q-bar"></div></div>
-          <div class="qmeta"><span id="q-ans" class="badge">در انتظار پاسخ</span><span>زمان کل باقی‌مانده: <b id="q-total-left">۲۵:۰۰</b></span></div>
+          <div class="qmeta"><span id="q-ans" class="badge">در انتظار پاسخ</span><span>زمان کل باقی‌مانده: <b id="q-total-left"></b></span></div>
           <h2 id="q-text" class="qtext" tabindex="-1"></h2>
           <div id="q-opts" class="qopts" role="radiogroup" aria-labelledby="q-text"></div>
         </div>
@@ -86,9 +86,10 @@
 
         <div id="c-result" class="card success" hidden role="status">
           <p id="res-name" style="color:var(--red);margin:0"></p>
-          <h2 style="margin:4px 0;color:var(--ink-navy)">پاسخ‌های شما ثبت شد</h2>
-          <div><span id="res-score" class="score-big">۰</span> <span style="color:var(--muted)">از <b id="res-total">۳۰</b></span></div>
-          <p class="note" style="color:var(--muted)">نتایج نهایی پس از پایان مسابقه از سوی روابط عمومی اعلام می‌شود.</p>
+          <h2 style="margin:4px 0;color:var(--ink-navy)">سپاس از همراهی ارزشمند شما</h2>
+          <p style="margin:10px 0">پاسخ‌های شما با موفقیت ثبت شد. از وقتی که برای مطالعهٔ جزوه و شرکت در این مسابقه گذاشتید، صمیمانه سپاسگزاریم.</p>
+          <p style="margin:10px 0">پس از پایان مسابقه، پاسخ‌ها بررسی می‌شود و اگر از برندگان باشید، روابط عمومی از طریق شمارهٔ همراهی که ثبت کرده‌اید به شما اطلاع می‌دهد.</p>
+          <p class="note" style="margin:10px 0 18px;color:var(--muted)">هر لیتر سوختی که هوشمندانه مصرف شود، سهم شما در فردایی پاک‌تر است. سفرهایتان ایمن و کم‌مصرف!</p>
           <button id="res-new" class="btn btn--soft" type="button">ورود شرکت‌کنندهٔ دیگر در این دستگاه</button>
         </div>
 
@@ -97,11 +98,11 @@
     </section>
   </main>
   <footer id="site-footer"></footer>
-  <script src="assets/data/content.js?v=7"></script>
+  <script src="assets/data/content.js?v=8"></script>
   <script src="assets/js/layout.js?v=5"></script>
-  <script src="assets/js/portal.js?v=5"></script>
+  <script src="assets/js/portal.js?v=6"></script>
   <script src="assets/js/pages.js?v=3"></script>
-  <script src="assets/js/contest.js?v=3"></script>
+  <script src="assets/js/contest.js?v=4"></script>
   <script src="assets/js/fx.js?v=4" defer></script>
 </body>
 </html>
