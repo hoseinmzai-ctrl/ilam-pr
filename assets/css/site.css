@@ -5,12 +5,12 @@
 @font-face { font-family: "Dana"; src: url("../fonts/Dana-ExtraBold.ttf") format("truetype"); font-weight: 800 900; font-style: normal; font-display: swap; }
 :root {
   --ink-navy: #0d1b45; --navy: #132a66; --blue: #1e3c96; --blue-soft: #e8edf8;
-  --red: #e3241b; --red-soft: #fde9e5; --gold: #c9a35a; --gold-soft: #f3e7cf; --gold-line: rgba(201,163,90,.55);
+  --red: #e3241b; --red-soft: #fde9e5; --gold: #c9a35a; --gold-soft: #f3e7cf; --gold-light: #ffd58f; --gold-line: rgba(201,163,90,.55);
   --bone: #f6f1e7; --card: #fff; --ink: #1d2433; --muted: #5d6474; --line: #e6ddd0; --ok: #1f7a4f;
   --radius: 22px; --shadow: 0 18px 46px -26px rgba(13,27,69,.45), 0 2px 6px rgba(13,27,69,.05);
   --font: "Dana", Tahoma, "Segoe UI", sans-serif;
   --text: "Dana", Tahoma, "Segoe UI", sans-serif;
-  --wrap: 1140px; --in: 1; --p: 0;
+  --wrap: 1240px; --in: 1; --p: 0;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -26,20 +26,20 @@ img { max-width: 100%; }
 :focus-visible { outline: 3px solid #ffd9a8; outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 3px #0d1b45 !important; }
 
 /* نوار پیش‌نمایش */
-.preview-bar { position: relative; z-index: 40; background: var(--gold-soft); color: #6d4e14; font-size: 13px; text-align: center; padding: 6px 12px; }
+.preview-bar { position: relative; z-index: 40; background: #091436; color: #ecd6a6; font-size: 12.5px; font-weight: 500; text-align: center; padding: 5px 12px; }
 
 /* ---------- سرصفحه ---------- */
-.site-header { position: sticky; top: 0; z-index: 30; background: rgba(13,27,69,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); }
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--ink-navy); border-bottom: 1px solid rgba(255,255,255,.08); }
 .site-header .wrap { display: flex; align-items: center; gap: 14px; min-height: 70px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
 .brand img { width: 52px; height: 52px; flex: none; border-radius: 50%; object-fit: contain; background: #fff; box-shadow: 0 0 0 2px #fff; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.5; min-width: 0; }
 .brand__org { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand__unit { font-size: 12px; color: #ffb4ab; }
+.brand__unit { font-size: 12px; color: var(--gold-light); }
 .nav { margin-inline-start: auto; display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
 .nav a { color: #d6def3; padding: 7px 11px; border-radius: 10px; font-size: 13.5px; text-decoration: none; transition: background .15s, color .15s; }
 .nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
-.nav a[aria-current="page"] { background: var(--red); color: #fff; }
+.nav a[aria-current="page"] { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 -3px 0 var(--red); }
 .nav-toggle { display: none; margin-inline-start: auto; font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
 
 /* ---------- قهرمان (تیره + صحنهٔ سه‌بعدی) ---------- */
@@ -47,7 +47,7 @@ img { max-width: 100%; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
 .hero__glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: 0; pointer-events: none; }
 .hero__glow--a { width: 55vmax; height: 55vmax; top: -25vmax; right: -15vmax; background: radial-gradient(circle, #2a4fb8, transparent 65%); }
-.hero__glow--b { width: 40vmax; height: 40vmax; bottom: -22vmax; left: -12vmax; background: radial-gradient(circle, rgba(227,36,27,.45), transparent 65%); }
+.hero__glow--b { width: 40vmax; height: 40vmax; bottom: -22vmax; left: -12vmax; background: radial-gradient(circle, rgba(58,104,214,.5), transparent 65%); }
 .hero .wrap { position: relative; z-index: 2; }
 .hero__body { position: relative; padding: 56px 0 60px; transform: translate3d(0, calc(max(var(--p), 0) * -60px), 0); opacity: calc(1 - max(var(--p), 0) * 1.1); }
 .hero__body::before { content: ""; position: absolute; inset: -20px -40px; z-index: -1; background: radial-gradient(closest-side, rgba(13,27,69,.8), rgba(13,27,69,.35) 65%, transparent); pointer-events: none; }
@@ -56,7 +56,7 @@ img { max-width: 100%; }
 .hero--home .hero__body { max-width: 820px; margin: 0 auto; }
 .hero__logo { width: clamp(104px, 16vw, 140px); aspect-ratio: 1; margin: 0 auto 16px; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 24px 60px -20px rgba(0,0,0,.6), 0 0 80px rgba(42,79,184,.45); }
 .hero__logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.eyebrow { margin: 0 0 8px; color: #ffb4ab; font-size: 14px; }
+.eyebrow { margin: 0 0 8px; color: var(--gold-light); font-size: 14px; }
 .hero h1 { margin: 6px 0 10px; font-size: clamp(26px, 4.8vw, 50px); line-height: 1.5; text-shadow: 0 2px 14px rgba(13,27,69,.85); }
 .hero--page h1 { font-size: clamp(24px, 3.8vw, 36px); }
 .hero .lead { margin: 0 auto 24px; max-width: 680px; color: #d6def3; font-size: clamp(15px, 1.8vw, 18px); line-height: 2.1; text-shadow: 0 2px 12px rgba(13,27,69,.85); }
@@ -78,11 +78,11 @@ img { max-width: 100%; }
 .hero--page .btn-row { justify-content: flex-start; }
 
 /* ---------- فصل‌های تیره با ورود سه‌بعدی ---------- */
-.chapter { position: relative; overflow: hidden; color: #fff; background: var(--ink-navy); padding: 90px 0; perspective: 1100px; }
+.chapter { position: relative; overflow: hidden; color: #fff; background: var(--ink-navy); padding: 72px 0; perspective: 1100px; }
 .chapter--navy2 { background: linear-gradient(180deg, var(--ink-navy), var(--navy)); }
 .chapter__title { margin: 0 0 10px; font-size: clamp(24px, 3.8vw, 40px); line-height: 1.5; }
 .chapter__text { margin: 0; max-width: 640px; color: #d6def3; font-size: clamp(15px, 1.8vw, 18px); line-height: 2.1; }
-.chapter .kicker, .section .kicker { margin: 0 0 6px; font-size: 14px; color: #ffb4ab; }
+.chapter .kicker, .section .kicker { margin: 0 0 6px; font-size: 14px; color: var(--gold-light); }
 .section .kicker { color: #c41c14; }
 [data-reveal] {
   --k: clamp(0, calc(var(--in) * 1.5 - var(--d, 0)), 1);
