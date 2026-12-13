@@ -271,3 +271,19 @@ body.quiz-mode main { padding-top: 10px; }
 }
 .dist__view canvas { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 92%, transparent 100%); }
 #dist:not(.is-3d) .dist__foot, #dist:not(.is-3d) .dist__note { display: none; }
+
+/* ---------- مدل سه‌بعدی چالش‌ها و ایده ---------- */
+.ideas__view, .ideas__cap { display: none; }
+.ideas.is-3d .network { display: none; }
+.ideas.is-3d .ideas__view { display: block; position: relative; height: clamp(380px, 36vw, 540px); width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.ideas__view:active { cursor: grabbing; }
+.ideas__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ideas__num { position: absolute; left: 0; top: 0; min-width: 30px; height: 30px; display: grid; place-items: center; border-radius: 99px; background: rgba(13,27,69,.88); border: 1px solid rgba(255,217,168,.6); color: #fff; font-size: 15px; line-height: 1; pointer-events: none; will-change: transform; }
+.ideas__num.is-on { background: var(--red); border-color: #fff; min-width: 36px; height: 36px; font-size: 18px; z-index: 2; }
+.ideas.is-3d .ideas__cap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; padding: 12px 20px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+.ideas__cap b { font-size: clamp(15.5px, 1.8vw, 19px); line-height: 1.8; }
+.ideas__cap .btn { flex: none; }
+.topic.is-on { background: rgba(227,36,27,.28); border-color: #ff8379; }
+@media (max-width: 760px) {
+  .ideas.is-3d .ideas__cap { flex-direction: column; align-items: stretch; justify-content: space-between; min-height: 154px; gap: 10px; padding: 14px 16px; }
+}
