@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/img/logo-96.png">
   <link rel="apple-touch-icon" href="assets/img/logo-180.png">
   <link rel="stylesheet" href="assets/css/site.css?v=5">
-  <link rel="stylesheet" href="assets/css/portal.css?v=5">
+  <link rel="stylesheet" href="assets/css/portal.css?v=6">
 </head>
 <body>
   <!-- ورودی تعاملی (فقط با JavaScript و بدون کاهش حرکت) -->
@@ -81,30 +81,29 @@
       </div>
     </section>
 
-    <!-- ۲. حرکت به سوی منطقه: مسیر نور میان بخش‌ها و لایه‌های زاگرس -->
-    <section class="chapter chapter--ilam" data-scroll aria-labelledby="ilam-title">
-      <svg class="mountains" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
-        <g class="topo">
-          <path d="M0 120 C 200 80, 380 150, 600 110 S 980 70, 1200 120"/>
-          <path d="M0 150 C 220 110, 400 180, 600 140 S 960 100, 1200 150"/>
-          <path d="M0 180 C 240 140, 420 210, 600 170 S 940 130, 1200 180"/>
-        </g>
-        <path class="mt mt--1" style="--speed:-40" d="M0 300 L120 210 L210 250 L330 150 L450 240 L560 170 L690 250 L800 160 L930 230 L1050 180 L1200 250 L1200 420 L0 420Z"/>
-        <path class="mt mt--2" style="--speed:-22" d="M0 330 L150 260 L260 300 L380 220 L520 300 L640 240 L760 310 L900 240 L1020 300 L1120 260 L1200 300 L1200 420 L0 420Z"/>
-        <path class="mt mt--3" style="--speed:-8" d="M0 370 L180 320 L320 350 L470 300 L620 350 L780 310 L940 355 L1080 320 L1200 345 L1200 420 L0 420Z"/>
-      </svg>
+    <!-- ۲. ماکت سه‌بعدی توزیع فرآورده (assets/js/distribution.js) -->
+    <section class="chapter chapter--dist" data-scroll aria-labelledby="dist-title">
       <div class="wrap">
-        <p class="kicker" data-reveal>منطقه ایلام</p>
-        <h2 id="ilam-title" class="chapter__title" data-reveal style="--d:.05">از دامنه‌های زاگرس، سه مسیر پورتال</h2>
-        <p class="chapter__text" data-reveal style="--d:.12">دستاوردهای منطقه، ایده‌های فناورانه و مسابقات، با یک مسیر به هم پیوسته‌اند.</p>
-        <svg class="lightpath" viewBox="0 0 900 160" aria-hidden="true">
-          <defs><linearGradient id="lp-grad" x1="1" x2="0"><stop offset="0" stop-color="#c9a35a"/><stop offset="1" stop-color="#e3241b"/></linearGradient></defs>
-          <path class="lightpath__base" d="M820 90 C 700 20, 560 150, 450 90 S 200 20, 80 90"/>
-          <path class="lightpath__line" d="M820 90 C 700 20, 560 150, 450 90 S 200 20, 80 90"/>
-          <circle cx="820" cy="90" r="10"/><circle cx="450" cy="90" r="10"/><circle cx="80" cy="90" r="10"/>
-          <text x="820" y="140">دستاوردها</text><text x="450" y="140">ایده‌های فناورانه</text><text x="80" y="140">مسابقات</text>
-        </svg>
-        <p class="note" data-reveal style="--d:.2;color:#8f9cc4;font-size:13px;margin-top:12px;position:relative;z-index:2">تصویرسازی انتزاعی است و نقشهٔ جغرافیایی نیست.</p>
+        <p class="kicker" data-reveal>زنجیرهٔ توزیع</p>
+        <h2 id="dist-title" class="chapter__title" data-reveal style="--d:.05">سفر سوخت، از پالایشگاه تا خانهٔ شما</h2>
+        <p class="chapter__text" data-reveal style="--d:.1">بنزین، نفت‌گاز، نفت سفید و گاز مایعی که هر روز استفاده می‌کنیم، راه درازی را طی می‌کنند تا به جایگاه‌ها و خانه‌ها برسند.</p>
+      </div>
+      <div id="dist" class="dist">
+        <div class="dist__view" dir="ltr" aria-hidden="true"><canvas></canvas></div>
+        <div class="wrap">
+          <ol class="dist__steps">
+            <li><button type="button" data-stage="refinery" disabled><b>پالایشگاه</b><span>نفت خام به فرآورده‌هایی مانند بنزین و نفت سفید تبدیل می‌شود.</span></button></li>
+            <li><button type="button" data-stage="depot" disabled><b>انبار نفت</b><span>فرآورده‌ها در مخزن‌های بزرگ ذخیره و نگهداری می‌شوند.</span></button></li>
+            <li><button type="button" data-stage="truck" disabled><b>نفتکش</b><span>نفتکش‌ها فرآورده‌ها را از انبار به شهرها و روستاها می‌برند.</span></button></li>
+            <li><button type="button" data-stage="station" disabled><b>جایگاه</b><span>سوخت در جایگاه‌ها و نمایندگی‌ها به مردم عرضه می‌شود.</span></button></li>
+            <li><button type="button" data-stage="home" disabled><b>خانه و خودرو</b><span>سوخت، خانه‌ها را گرم و خودروها را به حرکت درمی‌آورد؛ با مصرف درست و ایمن.</span></button></li>
+          </ol>
+          <div class="dist__foot">
+            <p class="dist__desc" aria-live="polite" data-default="روی هر مرحله بزنید تا آن را از نزدیک ببینید."></p>
+            <button type="button" class="dist__reset" hidden>نمای کلی</button>
+          </div>
+          <p class="dist__note">شبیه‌سازی نمادین است و نقشه یا تأسیسات واقعی را نشان نمی‌دهد.</p>
+        </div>
       </div>
     </section>
 
@@ -167,6 +166,7 @@
   <script src="assets/js/portal.js?v=6"></script>
   <script src="assets/js/pages.js?v=3"></script>
   <script src="assets/js/intro.js?v=5"></script>
+  <script src="assets/js/distribution.js?v=1" defer></script>
   <script src="assets/js/fx.js?v=4" defer></script>
 </body>
 </html>
