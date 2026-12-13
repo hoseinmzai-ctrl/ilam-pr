@@ -46,6 +46,10 @@
   }
   lockBackground(true);
 
+  /* تا آماده شدن صحنهٔ سه‌بعدی، نشان و نوشته‌های ساده یک لحظه چشمک نزنند؛ intro3d.js این کلاس را برمی‌دارد */
+  intro.classList.add("is-wait");
+  setTimeout(function () { intro.classList.remove("is-wait"); }, 2500);
+
   body.classList.add("intro-play");
   body.style.overflow = "hidden";
   if (brand) brand.style.visibility = "hidden";
@@ -169,6 +173,9 @@
     if (state === "closed") { open(); if (e.detail === 0) { try { nodes[0].focus({ preventScroll: true }); } catch (err) { /* ignore */ } } }
     else if (state === "open") goHome();
   });
+  // حلقهٔ دور نشان فقط برای کسی که با صفحه‌کلید جابه‌جا می‌شود دیده شود، نه هنگام بازشدن صفحه
+  document.addEventListener("keydown", function (e) { if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) intro.classList.add("is-kbd"); }, true);
+  document.addEventListener("pointerdown", function () { intro.classList.remove("is-kbd"); }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state !== "leaving") goHome(); });
 
   // بازگشت با دکمهٔ «عقب» مرورگر: صفحهٔ اصلی مستقیم نمایش داده شود

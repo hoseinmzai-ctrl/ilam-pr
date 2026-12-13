@@ -125,7 +125,7 @@
       "if(k.x<.5){c=mix(vec3(.035,.075,.24),vec3(.06,.14,.42),smoothstep(7.,0.,length(w.xz)))+vec3(.25,.4,1.)*ring*.18;if(k.z>.5)c=vec3(.62,.2,.06)+vec3(.3,.15,.04)*sin(time*2.);}" +
       "else if(k.x<1.5){c=mix(vec3(.05,.12,.42),vec3(.35,.55,1.),s*s)*(.55+.45*vn.z);if(k.z>.5)c=mix(vec3(.5,.1,.03),vec3(1.,.6,.2),s);}" +
       "else{float g=1.-abs(s);c=(k.z>.5?vec3(1.,.8,.4):mix(vec3(.45,.66,1.),vec3(1.,.8,.45),.55+ring*.45))*(.5+g*.8+ring);a=smoothstep(0.,.5,g);}" +
-      "c=c*on+vec3(1.,.75,.35)*front*.7;gl_FragColor=vec4(c*a,a*max(on,front));}"],
+      "front*=step(1.5,k.x);c=c*on+vec3(1.,.75,.35)*front*.7;gl_FragColor=vec4(c*a,a*max(on,front));}"],
     cols: ["attribute vec3 p,n,c;attribute float e;uniform mat4 vp;uniform float wave,time,lift;uniform vec2 home;varying vec3 col;void main(){float d=length(c.xy-home);float g=smoothstep(0.,1.5,wave-d);float ov=sin(min(1.,max(0.,(wave-d)/2.6))*3.1416)*.7;float q=mod(time*2.4,21.);float ring=smoothstep(1.,0.,abs(d-q))*smoothstep(21.,8.,q);float h=c.z*g*(1.+ov)+ring*.16*g;" +
       "vec3 w=vec3(c.x+p.x,p.y*h+e*.16*(1.+lift)+.004,c.y+p.z);float k=clamp(c.z*1.05,0.,1.);vec3 b=mix(vec3(.07,.17,.55),vec3(.2,.45,1.),smoothstep(.05,.45,k));b=mix(b,vec3(.93,.95,1.),smoothstep(.5,.95,k));if(e>.5)b=mix(vec3(1.,.42,.1),vec3(1.,.86,.5),k);float li=n.y>.5?1.:(n.z>.5?.5:.32);li*=mix(.35,1.,p.y);" +
       "col=b*li+vec3(.5,.65,1.)*ring*p.y*.5+vec3(1.,.7,.3)*ov*p.y*.8;gl_Position=g<=0.?vec4(2.,2.,2.,1.):vp*vec4(w,1.);}", "precision mediump float;varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}"],
@@ -199,7 +199,7 @@
   var tagIlam = null, tagGulf = null;
 
   /* ---------- رسم ---------- */
-  var clock = 0, openT = 0, opened = 0, hot = [0, 0, 0, 0], hover = -1, mx = 0, my = 0, tx = 0, ty = 0, common = {}, flash = 0;
+  var risen = false, clock = 0, openT = 0, opened = 0, hot = [0, 0, 0, 0], hover = -1, mx = 0, my = 0, tx = 0, ty = 0, common = {}, flash = 0;
   function draw() {
     var b = btn.getBoundingClientRect(), hx = b.left + b.width / 2, hy = b.top + b.height / 2, R = b.width / 2 || 100, nar = W < 760;
     // سفر دوربین: از نزدیک ایلام تا نمای کامل ایران
@@ -268,6 +268,7 @@
     dt = Math.min(dt, 0.09); clock += dt;
     if (!openT && intro.classList.contains("is-open")) { openT = clock; flash = 1; if (clock < 4.5) clock = 4.5; }
     if (intro.classList.contains("is-leaving") && clock < 4.5) clock = 4.5;
+    if (clock > 3.3 && !risen) { risen = true; intro.classList.add("is-risen"); } // نوشته‌ها پس از رسیدن نشان
     opened += ((openT ? 1 : 0) - opened) * (1 - Math.exp(-dt * 3)); flash *= Math.exp(-dt * 2.1); mx += (tx - mx) * (1 - Math.exp(-dt * 3)); my += (ty - my) * (1 - Math.exp(-dt * 3));
     for (var i = 0; i < 4; i++) hot[i] += ((hover === i ? 1 : 0) - hot[i]) * (1 - Math.exp(-dt * 7));
     draw();
@@ -282,5 +283,6 @@
     nodes.forEach(function (n, i) { function on() { hover = i; } function off() { if (hover === i) hover = -1; } n.addEventListener("pointerenter", on); n.addEventListener("pointerleave", off); n.addEventListener("focus", on); n.addEventListener("blur", off); });
     canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; if (!done) { intro.classList.remove("is-3d"); done = true; } }); // بازگشت به نشان ساده
   }
-  if (img.complete && img.naturalWidth) begin(); else { img.addEventListener("load", begin, { once: true }); }
+  function start() { try { begin(); } finally { intro.classList.remove("is-wait"); } }
+  if (img.complete && img.naturalWidth) start(); else { img.addEventListener("load", start, { once: true }); }
 })();
