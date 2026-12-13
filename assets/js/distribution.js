@@ -13,7 +13,7 @@
   /* ---------- ابزار ساخت مدل: هر رأس = مکان، بردار عمود، رنگ، درخشندگی ---------- */
   function hex(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
   var C = {
-    ground: hex("#2f5597"), side: hex("#152a5e"), road: hex("#18224a"), dash: hex("#f0c879"), pad: hex("#48649f"),
+    ground: hex("#2b4b86"), side: hex("#152a5e"), road: hex("#18224a"), dash: hex("#f0c879"), pad: hex("#48649f"),
     white: hex("#f4f1ea"), grey: hex("#a9b6d3"), steel: hex("#7f90b8"), red: hex("#e3241b"), gold: hex("#e0b25c"),
     blue: hex("#3f6fe0"), navy: hex("#1b2f6b"), dark: hex("#101a3c"), glass: hex("#a9ccff"), lamp: hex("#ffd889"),
     tree: hex("#3f9a86"), tree2: hex("#2f7f78"), roof: hex("#d4573f"), wall: hex("#efe3cd"), snow: hex("#e9effc"), mt: hex("#3a5fb2"), mt2: hex("#2c4a92")
@@ -257,7 +257,7 @@
     var lead = along(clock * SPEED), s = stage && STAGES[stage], asp = Math.min(W, 1400) / H, g;
     if (s) { g = { x: s.x, y: s.y, z: s.z, r: s.r, yaw: s.yaw, pitch: s.pitch }; if (stage === "truck") { g.x = lead.x; g.z = lead.z; } }
     else if (narrow()) g = { x: Math.max(-9, Math.min(10.5, lead.x * 1.15 + 1.2)), y: 1, z: -0.6, r: 7.6, yaw: 0.12, pitch: 0.46 };
-    else g = { x: 0.9, y: 1.1, z: -1.4, r: 19.2, yaw: Math.sin(clock * 0.16) * 0.1, pitch: 0.44 };
+    else g = { x: 0.9, y: 1.1, z: -1.2, r: 21, yaw: Math.sin(clock * 0.16) * 0.1, pitch: 0.44 };
     // فاصله طوری که عرض (یا ارتفاع) موضوع در قاب جا شود
     g.d = Math.max(g.r / (Math.tan(FOV / 2) * asp), (s ? g.r * 0.72 : (narrow() ? 4.5 : 6)) / Math.tan(FOV / 2));
     return g;
