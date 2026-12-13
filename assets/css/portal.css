@@ -416,3 +416,21 @@ body.quiz-mode main { padding-top: 10px; }
   .chapter--navy2 .topic { font-size: 13px; padding: 7px 13px; }
 }
 @media (min-width: 761px) and (max-width: 960px) { .chapter--navy2 .ideas.is-3d .ideas__cap { min-height: 76px; } }
+/* ---------- تایمر سه‌بعدی مسابقه ---------- */
+
+#tech-list > * { min-width: 0; }
+.card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 8px; }
+.card__top > div:first-child { flex: 1 1 170px; }
+.ctimer { width: 330px; max-width: 100%; flex: 0 1 330px; text-align: center; }
+.card .ctimer__cap { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+.ctimer__stage { position: relative; aspect-ratio: 330 / 112; }
+.ctimer__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; filter: drop-shadow(0 10px 9px rgba(13,27,69,.28)); }
+.ctimer.is-3d canvas { display: block; }
+.ctimer.is-3d .ctimer__flat { display: none; }
+.ctimer__flat { height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink-navy); font-size: 30px; font-weight: 800; }
+.ctimer__flat b { background: var(--ink-navy); color: #fff; border-radius: 12px; padding: 4px 14px; min-width: 70px; }
+.ctimer__flat i { font-style: normal; }
+.ctimer__labs { display: grid; grid-template-columns: repeat(3, 1fr); width: 86%; margin: 2px auto 0; font-size: 12.5px; font-weight: 700; line-height: 1.6; color: var(--ink-navy); }
+.ctimer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ctimer.is-ended .ctimer__cap { color: #a3271a; font-weight: 700; }
+@media (max-width: 640px) { .ctimer { margin: 0 auto; } }
