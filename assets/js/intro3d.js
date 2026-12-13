@@ -1,6 +1,6 @@
 /*
  * صفحهٔ آغازین سه‌بعدی: نشان برجسته بر فراز نقشهٔ نورانی ایران.
- * نور از ایلام آغاز می‌شود، در همهٔ ایران پخش می‌شود و نشان از دل همان نور بالا می‌آید؛ پس از انتخاب نشان، چهار جریان نور به چهار بخش می‌رسد.
+ * نور از ایلام آغاز می‌شود، در همهٔ ایران پخش می‌شود و نشان از دل همان نور بالا می‌آید؛ پس از کلیک روی نشان، هالهٔ نور باز می‌شود و دوربین کمی به ایلام نزدیک می‌شود.
  * رفتار (کلیک، صفحه‌کلید، رفتن به صفحهٔ اصلی) همچنان در intro.js است؛ این فایل فقط تصویر پشت آن را می‌کشد.
  * نشان هرگز دور کامل نمی‌زند و آینه‌ای نمی‌شود. بدون WebGL همان ورودی ساده می‌ماند؛ با prefers-reduced-motion ورودی اصلاً نمایش داده نمی‌شود.
  * مرز ایران: Natural Earth (مالکیت عمومی)، ساده‌شده. مرز استان ایلام: از نقشهٔ استان (روابط عمومی). بلندی ستون‌ها نمادین است.
@@ -212,9 +212,9 @@
   function draw() {
     var b = btn.getBoundingClientRect(), hx = b.left + b.width / 2, hy = b.top + b.height / 2, R = b.width / 2 || 100, nar = W < 760;
     // سفر دوربین: از نزدیک ایلام تا نمای کامل ایران
-    var fly = smooth(0.2, 3.9, clock), wave = clock < 0.7 ? 0 : Math.pow(clock - 0.7, 1.55) * 2.6, born = back((clock - 1.9) / 1.5), vis = smooth(1.9, 2.3, clock), op = opened;
-    var ppu = (nar ? Math.min(W * 1.24, H * 0.62) : Math.min(W * 0.62, H * 1.02)) / 16.4 * (1 - 0.05 * op), pitch = lerp(0.42, nar ? 0.98 : 0.74, fly) - op * 0.07 + my * 0.05, yaw = lerp(0.55, 0, fly) + mx * 0.11 + Math.sin(clock * 0.17) * 0.035;
-    var drop = nar ? H * 0.43 : H * 0.335, top = drop / (ppu * Math.cos(pitch)), c = [lerp(HOME[0], 0, fly), lerp(0.4, top, fly), lerp(HOME[1], 0, fly)], zoom = lerp(3.1, 1, fly);
+    var fly = smooth(0.2, 3.9, clock), wave = clock < 0.7 ? 0 : Math.pow(clock - 0.7, 1.55) * 2.6, born = back((clock - 1.9) / 1.5), vis = smooth(1.9, 2.3, clock), op = opened, go = openT ? smooth(0, 1.9, clock - openT) : 0;
+    var ppu = (nar ? Math.min(W * 1.24, H * 0.62) : Math.min(W * 0.62, H * 1.02)) / 16.4 * (1 + 0.22 * go), pitch = lerp(0.42, nar ? 0.98 : 0.74, fly) - op * 0.07 + my * 0.05, yaw = lerp(0.55, 0, fly) + mx * 0.11 + Math.sin(clock * 0.17) * 0.035;
+    var drop = nar ? H * 0.43 : H * 0.335, top = drop / (ppu * Math.cos(pitch)), c = [lerp(HOME[0], HOME[0] * 0.16 * go, fly), lerp(0.4, top, fly), lerp(HOME[1], 0, fly)], zoom = lerp(3.1, 1, fly);
     var cam = view(c, hx, lerp(H * 0.52, hy, fly), ppu * zoom, 26, pitch, yaw, 3, 120);
     common = { vp: cam.m, time: clock, wave: wave, open: op + flash * 0.6, home: HOME, lift: op * 0.8 + 0.25 * Math.sin(clock * 1.6), res: [W, H], top: top, ppu: ppu * zoom, hub: [hx / W, 1 - hy / H], grow: smooth(2.1, 4.4, clock), tex: 0, relief: 0, ink: 1 };
     gl.viewport(0, 0, pw, ph); gl.activeTexture(gl.TEXTURE0); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -228,12 +228,15 @@
 
     // نشان: از نور ایلام بالا می‌آید و روبه‌روی بیننده می‌ایستد
     var s0 = project(cam.m, [HOME[0], 0.3, HOME[1]]), k = clamp((clock - 1.9) / 1.5, 0, 1), e = smooth(0, 1, k), ex = lerp(s0[0], hx, e), ey = lerp(s0[1], hy, e) - Math.sin(e * Math.PI) * H * 0.08, size = Math.max(0.02, born) * (1 + flash * 0.07), RR = R * size;
+    var off = intro.classList.contains("is-leaving"); if (off) { var pl = img.parentNode.getBoundingClientRect(); ex = pl.left + pl.width / 2; ey = pl.top + pl.height / 2; RR = pl.width / 2; } // هاله همراه نشانی که به سربرگ می‌رود
     var ny = lerp(-0.95, 0, smooth(0, 1, (clock - 2) / 1.7)) + (Math.sin(clock * 0.62) * 0.2 + mx * 0.3) * smooth(3, 4.4, clock), nx = -0.03 + Math.sin(clock * 0.47 + 1) * 0.07 + my * 0.16, sweep = 2.4 - ((clock * 0.42) % 4.4);
     gl.disable(gl.DEPTH_TEST);
     if (vis > 0) {
-      use("spot"); set("hole", 0); set("at", [ex / W * 2 - 1, 1 - ey / H * 2]); var g = RR * 2.7; set("size", [g / W * 2, g / H * 2]); var q = (0.3 + op * 0.12 + flash * 0.5) * vis; set("tint", [q, q * 0.6, q * 0.3]); mesh("full");
+      use("spot"); set("hole", 0); set("at", [ex / W * 2 - 1, 1 - ey / H * 2]); var g = RR * 2.7; set("size", [g / W * 2, g / H * 2]); var q = (0.3 + op * 0.5 + flash * 0.5) * vis; set("tint", [q, q * 0.6, q * 0.3]); mesh("full");
       beams(hx, hy, R);
       if (flash > 0.01) { use("spot"); set("hole", 1); g = R * (1.1 + (1 - flash) * 5); set("at", [hx / W * 2 - 1, 1 - hy / H * 2]); set("size", [g / W * 2, g / H * 2]); set("tint", [flash, flash * 0.75, flash * 0.4]); mesh("full"); }
+    }
+    if (vis > 0 && !off) {
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND);
       var mc = view([0, 0, 0], ex, ey, RR / 1.06, 7.5, 0, 0, 3, 14); common.vp = mc.m; common.eye = mc.eye; common.sweep = sweep; common.rot = rot(ny, nx); common.k = 1;
       use("rim"); mesh("rim"); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ink); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, relief); use("face"); mesh("face");
