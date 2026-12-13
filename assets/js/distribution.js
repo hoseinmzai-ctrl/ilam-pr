@@ -6,13 +6,6 @@
  */
 (function () {
   "use strict";
-  var root = document.getElementById("dist");
-  if (!root) return;
-  var view = root.querySelector(".dist__view"), canvas = root.querySelector("canvas"), desc = root.querySelector(".dist__desc");
-  var buttons = [].slice.call(root.querySelectorAll("[data-stage]")), resetBtn = root.querySelector(".dist__reset");
-  var gl = null;
-  try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, stencil: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
-  if (!gl) return;
 
   var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
   var reduce = mq("(prefers-reduced-motion: reduce)"), mobile = mq("(max-width: 760px), (pointer: coarse)");
@@ -86,6 +79,14 @@
     }
   };
   window.GL3D = { Mesh: Mesh, hex: hex, C: C }; // مشترک با ideas3d.js
+
+  var root = document.getElementById("dist");
+  if (!root) return;
+  var view = root.querySelector(".dist__view"), canvas = root.querySelector("canvas"), desc = root.querySelector(".dist__desc");
+  var buttons = [].slice.call(root.querySelectorAll("[data-stage]")), resetBtn = root.querySelector(".dist__reset");
+  var gl = null;
+  try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, stencil: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
+  if (!gl) return;
 
   /* ---------- مسیر بستهٔ جاده (نفتکش‌ها می‌روند و برمی‌گردند) ---------- */
   var KEY = [[2.6, 4], [-1, 4.4], [-5, 4], [-9.2, 4.5], [-12.6, 2.9], [-12.7, -0.3], [-9, -2], [-4.5, -1.7], [-0.4, -2.4], [3.4, -1.9], [4.9, 1]];

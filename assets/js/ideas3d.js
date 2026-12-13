@@ -7,7 +7,7 @@
   "use strict";
   var root = document.getElementById("ideas3d"), K = window.GL3D, CH = (window.SITE || {}).CHALLENGES || [];
   if (!root || !K || !CH.length) return;
-  var view = root.querySelector(".ideas__view"), canvas = root.querySelector("canvas"), cap = root.querySelector(".ideas__cap");
+  var view = root.querySelector(".ideas__view"), canvas = root.querySelector("canvas"), cap = root.querySelector(".ideas__cap"), mini = !cap; // mini: نسخهٔ کوچک سربرگ صفحهٔ چالش‌ها، بدون زیرنویس
   var gl = null;
   try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, stencil: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
   if (!gl) return;
@@ -161,10 +161,10 @@
   /* ---------- برچسب شماره و زیرنویس ---------- */
   var fa = window.UI && UI.fa ? UI.fa : String;
   items.forEach(function (o) { o.el = document.createElement("span"); o.el.className = "ideas__num"; o.el.textContent = fa(o.i + 1); view.appendChild(o.el); });
-  var capTitle = cap.querySelector("b"), capLink = cap.querySelector("a"), chips = [].slice.call(document.querySelectorAll("#topics .topic"));
+  var capTitle = cap && cap.querySelector("b"), capLink = cap && cap.querySelector("a"), chips = [].slice.call(document.querySelectorAll("#topics .topic"));
   function caption() {
-    var o = items[active]; capTitle.textContent = fa(active + 1) + ". " + o.c.title; capLink.setAttribute("href", "challenges.html#" + encodeURIComponent(o.c.id));
-    capLink.setAttribute("aria-label", "مشاهدهٔ چالش: " + o.c.title);
+    var o = items[active];
+    if (cap) { capTitle.textContent = fa(active + 1) + ". " + o.c.title; capLink.setAttribute("href", "challenges.html#" + encodeURIComponent(o.c.id)); capLink.setAttribute("aria-label", "مشاهدهٔ چالش: " + o.c.title); }
     items.forEach(function (x) { x.el.classList.toggle("is-on", x.i === active); }); chips.forEach(function (n, i) { n.classList.toggle("is-on", i === active); });
   }
   function labels() { items.forEach(function (o) { var p = project(o.x, o.y + 2.05 * o.k, o.z), q = project(o.x, o.y + 0.9 * o.k, o.z); o.px = q[0]; o.py = q[1]; o.el.style.transform = "translate(" + p[0].toFixed(1) + "px," + p[1].toFixed(1) + "px) translate(-50%,-70%)"; o.el.style.opacity = (o.i === active ? 1 : 0.62 + 0.3 * (o.z / RZ)).toFixed(2); }); }
@@ -234,13 +234,13 @@
   root.classList.add("is-3d"); caption();
   view.addEventListener("pointerdown", function (e) { if (e.button) return; drag = { x: e.clientX, r: rot, far: 0 }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
   view.addEventListener("pointermove", function (e) {
-    if (!drag) { view.style.cursor = at(e) ? "pointer" : ""; return; }
+    if (!drag) { var u = at(e); view.style.cursor = u ? "pointer" : ""; if (mini) view.title = u ? fa(u.i + 1) + ". " + u.c.title : ""; return; }
     var dx = e.clientX - drag.x; drag.far = Math.max(drag.far, Math.abs(dx)); if (drag.far > 6) rot = drag.r - dx * (W < 760 ? 0.009 : 0.0045);
     if (reduce) { layout(0.001); draw(); }
   });
   view.addEventListener("pointerup", function (e) {
     if (!drag) return; var d = drag; drag = null;
-    if (d.far <= 6) { var o = at(e); if (o) select(o.i, 12); return; }
+    if (d.far <= 6) { var o = at(e); if (o) { select(o.i, 12); var more = mini && document.querySelector("#" + o.c.id + " button"); if (more) more.click(); } return; } // در نسخهٔ کوچک، توضیح کامل چالش باز می‌شود
     // پس از کشیدن، نزدیک‌ترین چالش به جلوی صحنه انتخاب می‌شود
     var best = 0, bd = 9; items.forEach(function (o) { var k = Math.abs(wrap(rot + o.i * TAU / N - FRONT)); if (k < bd) { bd = k; best = o.i; } }); select(best, 12);
   });
@@ -249,8 +249,8 @@
     n.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") { hover = true; select(i, 4); } }); n.addEventListener("pointerleave", function () { hover = false; });
     n.addEventListener("focus", function () { hover = true; select(i, 4); }); n.addEventListener("blur", function () { hover = false; });
   });
-  cap.addEventListener("pointerenter", function () { hover = true; }); cap.addEventListener("pointerleave", function () { hover = false; });
-  capLink.addEventListener("focus", function () { hover = true; }); capLink.addEventListener("blur", function () { hover = false; });
+  if (cap) cap.addEventListener("pointerenter", function () { hover = true; }); if (cap) cap.addEventListener("pointerleave", function () { hover = false; });
+  if (cap) capLink.addEventListener("focus", function () { hover = true; }); if (cap) capLink.addEventListener("blur", function () { hover = false; });
   canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; });
   canvas.addEventListener("webglcontextrestored", function () { lost = false; setup(); resize(); start(); });
   window.addEventListener("resize", resize); document.addEventListener("visibilitychange", start);
