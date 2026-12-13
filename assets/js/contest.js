@@ -38,6 +38,11 @@
   }
   function msg(t, d) { $("m-title").textContent = t; $("m-text").textContent = d; view("c-message"); }
 
+  /* پایان مهلت شرکت (endsAt در content.js)؛ آزمونی که پیش از پایان مهلت آغاز شده ادامه می‌یابد */
+  var OVER = "مهلت شرکت در این مسابقه به پایان رسیده است.";
+  function over() { return !!(window.ContestClock && window.ContestClock.ended(C)); }
+  function lockIfOver() { if (!over()) return false; startBtn.disabled = true; startBtn.textContent = "شرکت در آزمون"; setStatus(OVER); return true; }
+
   /* وضعیت مسابقه از سرور */
   var startBtn = $("c-go"), status = $("c-status");
   function setStatus(text) { status.textContent = text; status.hidden = !text; }
@@ -52,10 +57,12 @@
       if (!r || !r.ok) { setStatus("ارتباط با سرور برقرار نشد."); return; }
       if (!r.ready) { setStatus("سؤال‌های این مسابقه هنوز بارگذاری نشده است."); return; }
       if (!r.open) { setStatus("ثبت‌نام این مسابقه در حال حاضر باز نیست."); return; }
+      if (lockIfOver()) return;
       startBtn.disabled = false; setStatus("");
     }, function () { startBtn.textContent = "شرکت در آزمون"; setStatus("ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید."); });
   }
-  startBtn.addEventListener("click", function () { view("c-register"); $("r-first").focus(); });
+  setInterval(lockIfOver, 1000);
+  startBtn.addEventListener("click", function () { if (lockIfOver()) return; view("c-register"); $("r-first").focus(); });
   $("r-back").addEventListener("click", function () { view("c-intro"); });
 
   /* ثبت‌نام */
@@ -63,6 +70,7 @@
   $("c-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var err = $("r-error"); err.hidden = true;
+    if (over()) { err.textContent = OVER; err.hidden = false; return; }
     var first = $("r-first").value.replace(/\s+/g, " ").trim(), last = $("r-last").value.replace(/\s+/g, " ").trim();
     var phone = latin($("r-phone").value).replace(/\D/g, ""), code = latin($("r-code").value).replace(/[\s\-_]/g, "");
     var nameRe = /^[\p{L}\p{M}‌ .'\-]{2,40}$/u;

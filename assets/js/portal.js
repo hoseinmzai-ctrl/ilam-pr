@@ -169,11 +169,18 @@
       var meta = el("div", { "class": "meta" });
       var st = { live: ["در حال برگزاری", "live"], soon: ["به‌زودی", ""], done: ["پایان‌یافته", "muted"] }[c.status] || ["", ""];
       var bd = U.badge(st[0], st[1]); meta.appendChild(bd); if (c.sample) meta.appendChild(U.sample());
-      a.appendChild(meta); a.appendChild(el("h3", null, c.title)); a.appendChild(el("p", null, c.desc));
+      var over = function () { return !!(window.ContestClock && ContestClock.ended(c)); };
+      var setEnded = function () { bd.textContent = "پایان‌یافته"; bd.className = "badge badge--muted"; };
+      var h3 = el("h3", null, c.title);
+      if (c.endsAt && window.ContestTimer) {
+        var top = el("div", { "class": "card__top" }), side = el("div"); side.appendChild(meta); side.appendChild(h3); top.appendChild(side); a.appendChild(top);
+        window.ContestTimer.mount(top, c, setEnded);
+      } else { a.appendChild(meta); a.appendChild(h3); }
+      a.appendChild(el("p", null, c.desc));
       a.appendChild(el("p", { style: "margin-top:10px;color:var(--blue);font-family:var(--font);font-weight:700" }, "جزئیات، فایل آموزشی و آزمون ←"));
       tl.appendChild(a);
       // نشان «در حال برگزاری» فقط وقتی ثبت‌نام در سرور واقعاً باز است
-      if (c.status === "soon" && U.live()) U.api({ action: "contestStatus", contestId: c.id }).then(function (r) { if (r && r.ok && r.ready && r.open) { bd.textContent = "در حال برگزاری"; bd.className = "badge badge--live"; } }, function () { /* همان «به‌زودی» می‌ماند */ });
+      if (c.status === "soon" && U.live()) U.api({ action: "contestStatus", contestId: c.id }).then(function (r) { if (r && r.ok && r.ready && r.open && !over()) { bd.textContent = "در حال برگزاری"; bd.className = "badge badge--live"; } }, function () { /* همان «به‌زودی» می‌ماند */ });
     });
     if (!(S.TECH_CONTESTS || []).length) tl.appendChild(el("p", { "class": "placeholder-note" }, "مسابقهٔ فناورانهٔ فعالی وجود ندارد."));
   }
