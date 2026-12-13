@@ -131,7 +131,7 @@
 
   /* ---------- چیدمان و دوربین ---------- */
   var FOV = 0.46, W = 0, H = 0, RX = 8.6, RZ = 4.7, vp = new Float32Array(16), eye = [0, 0, 0], bx = [1, 0, 0], by = [0, 1, 0];
-  var FRONT = Math.PI / 2 - 0.62; // جای چالش فعال: جلو و کمی راست، تا چراغ پنهان نشود
+  var FRONT = Math.PI / 2 - (N < 6 ? 0.4 : 0.62); // جای چالش فعال: جلو و کمی راست، تا چراغ پنهان نشود
   var rot = FRONT, active = 0, clock = 3, wait = 0, flash = 0, drag = null, sway = 0;
   function wrap(a) { return a - TAU * Math.round(a / TAU); }
   // فاصلهٔ یکسان پایه‌ها روی محیط بیضی (نه زاویهٔ یکسان)
@@ -208,7 +208,7 @@
   function resize() {
     W = view.clientWidth; H = view.clientHeight; if (!W || !H) return;
     var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75); canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    RX = W < 760 ? 4.5 : 8.6; RZ = W < 760 ? 4 : 4.9; measure();
+    RX = W < 760 ? (N < 6 ? 3.8 : 4.5) : 8.6; RZ = W < 760 ? 4 : 4.9; measure();
     if (!raf) { layout(0); draw(); }
   }
   var raf = 0, last = 0, visible = false, lost = false, hover = false;
