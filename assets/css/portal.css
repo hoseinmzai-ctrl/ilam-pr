@@ -327,10 +327,10 @@ body.quiz-mode main { padding-top: 10px; }
 .intro.is-3d .intro__plate { width: clamp(168px, 33vmin, 300px); }
 .intro.is-3d:not(.is-leaving) .intro__plate { opacity: 0 !important; }
 .intro.is-3d .intro__ring, .intro.is-3d .burst__lines { display: none; }
-.intro.is-3d .intro__text { animation: fadeUp .9s 3s both; font-size: clamp(15px, 1.5vw, 21px); color: #e6ecfb; text-shadow: 0 0 18px #060d28, 0 2px 10px #060d28, 0 0 40px #060d28; }
+.intro.is-3d .intro__text { animation: fadeUp .9s both; font-size: clamp(15px, 1.5vw, 21px); color: #e6ecfb; text-shadow: 0 0 18px #060d28, 0 2px 10px #060d28, 0 0 40px #060d28; }
 .intro.is-3d .intro__text b { font-size: clamp(20px, 2.25vw, 34px); line-height: 1.6; letter-spacing: 0; }
 .intro.is-3d .intro__text::before { content: ""; position: absolute; inset: -30px -70px; z-index: -1; background: radial-gradient(closest-side, rgba(6,13,40,.8), rgba(6,13,40,.45) 60%, transparent); }
-.intro.is-3d .intro__skip { position: absolute; bottom: max(20px, 3vh); left: 0; right: 0; margin: 0 auto; width: max-content; z-index: 3; padding: 9px 22px; border-radius: 99px; color: #fff; background: rgba(9,19,54,.72); border: 1px solid rgba(255,207,125,.45); animation: fadeUp .8s 3.6s both, introHint 2.4s 5s ease-in-out infinite; }
+.intro.is-3d .intro__skip { position: absolute; bottom: max(20px, 3vh); left: 0; right: 0; margin: 0 auto; width: max-content; z-index: 3; padding: 9px 22px; border-radius: 99px; color: #fff; background: rgba(9,19,54,.72); border: 1px solid rgba(255,207,125,.45); animation: fadeUp .8s .5s both, introHint 2.4s 2s ease-in-out infinite; }
 @keyframes introHint { 50% { border-color: #ffcf7d; box-shadow: 0 0 26px rgba(255,190,90,.4); } }
 .intro__tag { position: absolute; left: 0; top: 0; opacity: 0; color: #ffe2ac; font-weight: 700; font-size: 17px; pointer-events: none; text-shadow: 0 0 10px #060d28, 0 0 16px rgba(255,140,40,.9); white-space: nowrap; }
 .intro__tag--sea { color: #a9c3ff; font-weight: 500; font-size: 15px; text-shadow: 0 0 10px #060d28; word-spacing: 6px; }
@@ -353,3 +353,7 @@ body.quiz-mode main { padding-top: 10px; }
 .intro.is-3d:is(.is-leaving, .is-choosing) :is(.intro__text, .intro__skip) { animation: none; opacity: 0; transition: opacity .25s; }
 @media (max-width: 760px) { .intro__tag--sea { font-size: 13px; word-spacing: 2px; } }
 @media (max-width: 1099px) { .intro.is-3d.is-open:not(.is-leaving):not(.is-choosing) .intro__text { animation: none; opacity: 1; } }
+/* تا نشان به جای خود نرسیده، نه حلقهٔ انتخاب دیده شود و نه نوشته‌ها */
+.intro:not(.is-kbd) .intro__logo:focus-visible, .intro.is-3d:not(.is-risen) .intro__logo:focus-visible { outline: none; box-shadow: none !important; }
+.intro.is-3d:not(.is-risen) :is(.intro__text, .intro__skip) { animation: none; opacity: 0; }
+.intro.is-wait :is(.intro__plate, .intro__text, .intro__skip) { animation: none; opacity: 0; }
