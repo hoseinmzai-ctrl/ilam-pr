@@ -95,6 +95,10 @@
   renderAchievements("ach-all", 0);
 
   /* ---------- چالش‌ها ---------- */
+  // فایل کامل چالش؛ تا وقتی pdf خالی است دکمه‌ای نشان داده نمی‌شود
+  function pdfLink(c, text) {
+    return el("a", { "class": "btn btn--soft", href: c.pdf, download: c.pdfName || "", "aria-label": text + ": " + c.title }, text);
+  }
   function openChallenge(c, i) {
     openModal(function (inner) {
       var body = el("div", { "class": "modal__body", style: "padding-top:56px" });
@@ -109,6 +113,7 @@
       body.appendChild(el("h3", null, "محدودهٔ مسئله")); body.appendChild(el("p", null, c.scope));
       var act = el("div", { "class": "modal__actions" });
       act.appendChild(el("a", { "class": "btn btn--red", href: "idea.html?topic=" + encodeURIComponent(c.id) }, "ثبت ایده برای این موضوع"));
+      if (c.pdf) act.appendChild(pdfLink(c, "دریافت فایل کامل چالش (PDF)"));
       body.appendChild(act);
       inner.appendChild(body);
     });
@@ -128,6 +133,7 @@
       more.addEventListener("click", function () { openChallenge(c, i); });
       row.appendChild(more);
       row.appendChild(el("a", { "class": "btn btn--red", href: "idea.html?topic=" + encodeURIComponent(c.id) }, "ثبت ایده"));
+      if (c.pdf) row.appendChild(pdfLink(c, "دانلود PDF"));
       card.appendChild(row);
       chBox.appendChild(card);
     });
