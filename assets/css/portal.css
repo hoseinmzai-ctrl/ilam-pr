@@ -318,3 +318,38 @@ body.quiz-mode main { padding-top: 10px; }
   .hero--home.is-3d .path { padding: 14px 16px; }
 }
 @media (min-width: 960px) { body.has-hero3d .site-header .wrap { max-width: 1320px; } }
+
+/* ---------- صفحهٔ آغازین سه‌بعدی (assets/js/intro3d.js) ---------- */
+.intro__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: introGl .9s ease both; transition: opacity .5s; }
+@keyframes introGl { from { opacity: 0; } }
+.intro.is-3d { transition: opacity .5s; background: #060d28; justify-content: flex-start; padding-top: max(24px, 13.5vh); }
+.intro.is-3d .intro__scene { gap: clamp(30px, 5vh, 52px); }
+.intro.is-3d .intro__plate { width: clamp(168px, 33vmin, 300px); }
+.intro.is-3d:not(.is-leaving) .intro__plate { opacity: 0 !important; }
+.intro.is-3d .intro__ring, .intro.is-3d .burst__lines { display: none; }
+.intro.is-3d .intro__text { animation: fadeUp .9s 3s both; font-size: clamp(15px, 1.5vw, 21px); color: #e6ecfb; text-shadow: 0 0 18px #060d28, 0 2px 10px #060d28, 0 0 40px #060d28; }
+.intro.is-3d .intro__text b { font-size: clamp(20px, 2.25vw, 34px); line-height: 1.6; letter-spacing: 0; }
+.intro.is-3d .intro__text::before { content: ""; position: absolute; inset: -30px -70px; z-index: -1; background: radial-gradient(closest-side, rgba(6,13,40,.8), rgba(6,13,40,.45) 60%, transparent); }
+.intro.is-3d .intro__skip { position: absolute; bottom: max(20px, 3vh); left: 0; right: 0; margin: 0 auto; width: max-content; z-index: 3; padding: 9px 22px; border-radius: 99px; color: #fff; background: rgba(9,19,54,.72); border: 1px solid rgba(255,207,125,.45); animation: fadeUp .8s 3.6s both, introHint 2.4s 5s ease-in-out infinite; }
+@keyframes introHint { 50% { border-color: #ffcf7d; box-shadow: 0 0 26px rgba(255,190,90,.4); } }
+.intro__tag { position: absolute; left: 0; top: 0; opacity: 0; color: #ffe2ac; font-weight: 700; font-size: 17px; pointer-events: none; text-shadow: 0 0 10px #060d28, 0 0 16px rgba(255,140,40,.9); white-space: nowrap; }
+.intro__tag--sea { color: #a9c3ff; font-weight: 500; font-size: 15px; text-shadow: 0 0 10px #060d28; word-spacing: 6px; }
+.intro.is-3d .burst__node { background: linear-gradient(160deg, rgba(40,66,146,.9), rgba(10,20,56,.92)); border-color: rgba(255,207,125,.45); backdrop-filter: none; box-shadow: 0 26px 60px -22px rgba(0,0,0,.9), 0 0 34px -8px rgba(255,170,70,.35), inset 0 1px 0 rgba(255,255,255,.22); }
+.intro.is-3d .burst__icon { width: 48px; height: 48px; background: linear-gradient(145deg, #ffc766, #e2512a); color: #14224f; box-shadow: 0 0 26px rgba(255,150,60,.6); }
+.intro.is-3d .burst__node b { font-size: 17.5px; }
+.intro.is-3d .burst__node:hover, .intro.is-3d .burst__node:focus-visible { background: linear-gradient(160deg, rgba(58,90,186,.95), rgba(16,30,80,.95)); border-color: #ffcf7d; box-shadow: 0 30px 70px -22px rgba(255,150,50,.6), inset 0 1px 0 rgba(255,255,255,.3); }
+.intro.is-3d.is-leaving { transition: background-color .6s .1s; background: transparent; }
+.intro.is-3d.is-leaving .intro__gl, .intro.is-3d.is-leaving .intro__tag { opacity: 0 !important; animation: none; }
+.intro.is-3d.is-choosing .intro__gl { transform: scale(1.12); opacity: .35; transition: transform .42s ease-in, opacity .42s; }
+.intro.is-3d.is-compact .burst__node b { font-size: 14px; }
+.intro.is-3d.is-compact .burst__icon { width: 38px; height: 38px; }
+@media (max-width: 760px) {
+  .intro.is-3d { padding-top: max(20px, 16.5vh); }
+  .intro.is-3d .intro__scene { gap: 26px; }
+  .intro.is-3d .intro__text b { font-size: clamp(15px, 4.7vw, 24px); white-space: nowrap; }
+  .intro.is-3d .intro__text { font-size: 14.5px; }
+  .intro.is-3d .intro__skip { font-size: 13px; line-height: 1.8; border-radius: 22px; max-width: 90vw; }
+}
+.intro.is-3d:is(.is-leaving, .is-choosing) :is(.intro__text, .intro__skip) { animation: none; opacity: 0; transition: opacity .25s; }
+@media (max-width: 760px) { .intro__tag--sea { font-size: 13px; word-spacing: 2px; } }
+@media (max-width: 1099px) { .intro.is-3d.is-open:not(.is-leaving):not(.is-choosing) .intro__text { animation: none; opacity: 1; } }
