@@ -168,10 +168,12 @@
       var a = el("a", { "class": "card card--link", href: "contest.html?id=" + encodeURIComponent(c.id) });
       var meta = el("div", { "class": "meta" });
       var st = { live: ["در حال برگزاری", "live"], soon: ["به‌زودی", ""], done: ["پایان‌یافته", "muted"] }[c.status] || ["", ""];
-      meta.appendChild(U.badge(st[0], st[1])); if (c.sample) meta.appendChild(U.sample());
+      var bd = U.badge(st[0], st[1]); meta.appendChild(bd); if (c.sample) meta.appendChild(U.sample());
       a.appendChild(meta); a.appendChild(el("h3", null, c.title)); a.appendChild(el("p", null, c.desc));
       a.appendChild(el("p", { style: "margin-top:10px;color:var(--blue);font-family:var(--font);font-weight:700" }, "جزئیات، فایل آموزشی و آزمون ←"));
       tl.appendChild(a);
+      // نشان «در حال برگزاری» فقط وقتی ثبت‌نام در سرور واقعاً باز است
+      if (c.status === "soon" && U.live()) U.api({ action: "contestStatus", contestId: c.id }).then(function (r) { if (r && r.ok && r.ready && r.open) { bd.textContent = "در حال برگزاری"; bd.className = "badge badge--live"; } }, function () { /* همان «به‌زودی» می‌ماند */ });
     });
     if (!(S.TECH_CONTESTS || []).length) tl.appendChild(el("p", { "class": "placeholder-note" }, "مسابقهٔ فناورانهٔ فعالی وجود ندارد."));
   }
