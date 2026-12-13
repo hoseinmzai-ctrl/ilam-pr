@@ -434,3 +434,6 @@ body.quiz-mode main { padding-top: 10px; }
 .ctimer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ctimer.is-ended .ctimer__cap { color: #a3271a; font-weight: 700; }
 @media (max-width: 640px) { .ctimer { margin: 0 auto; } }
+/* ---------- «گنج زیر زاگرس» در ابتدای صفحهٔ اصلی (assets/js/zagros3d.js) ---------- */
+.hero--home.is-3d { background: radial-gradient(60% 78% at 29% 46%, #2a4591 0%, #1a2f6d 42%, rgba(13,27,69,0) 100%), #0b1740; }
+@media (max-width: 900px) { .hero--home.is-3d { background: radial-gradient(95% 34% at 50% 62%, #2a4591 0%, #1a2f6d 50%, rgba(13,27,69,0) 100%), #0b1740; } }
