@@ -96,22 +96,24 @@
   D.nodes = []; for (var ci = 0; ci < CITY.length; ci += 2) [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].forEach(function (q) { V(D.nodes, [px(CITY[ci]), 0.35, pz(CITY[ci + 1])], [q[0], q[1], 0], [ci === 0 ? 1 : 0, Math.hypot(px(CITY[ci]) - HOME[0], pz(CITY[ci + 1]) - HOME[1]), hash(ci, 5)]); });
   D.sea = []; quad(D.sea, [-70, -0.36, 30], [70, -0.36, 30], [70, -0.36, -70], [-70, -0.36, -70], [0, 1, 0], [0, 0, 0]);
   D.full = []; quad(D.full, [-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0], [0, 0, 1], [1, 1, 1]);
-  // مدال: لبهٔ طلایی با پخ و شیار
-  D.rim = [];
-  (function () {
-    var P = [[0.955, 0.055], [0.975, 0.1], [1.0, 0.125], [1.03, 0.115], [1.05, 0.08], [1.06, 0.1], [1.085, 0.085], [1.1, 0.03], [1.1, -0.05], [1.07, -0.1], [0.9, -0.12]], S = mobile ? 72 : 120, a = D.rim;
-    for (var i = 0; i < P.length - 1; i++) for (var k = 0; k < S; k++) {
-      var f = function (m, q) { var t = q / S * TAU, A = P[m], B = P[m + 1], x = B[0] - A[0], y = B[1] - A[1], l = Math.hypot(x, y), b = m < 0 ? 0 : 0; return { n: [-y / l * Math.cos(t) * -1 * -1, -y / l * Math.sin(t), x / l], c: Math.cos(t), s: Math.sin(t) }; };
-      var g = f(i, k), h = f(i, k + 1), A = P[i], B = P[i + 1];
-      [[A, g], [A, h], [B, h], [A, g], [B, h], [B, g]].forEach(function (q) { V(a, [q[0][0] * q[1].c, q[0][0] * q[1].s, q[0][1]], q[1].n, [1, 0.72, 0.34], 0); });
-    }
+  // مدال (بر پایهٔ برگهٔ سه‌بعدی نشان): دیسک ضخیم با لبهٔ گرد آبی براق؛ نیم‌رخ با نرمال‌های نرم
+  D.rim = []; (function () {
+    var P = [], S = mobile ? 80 : 140, i, n, a = D.rim; function add(r, z, nr, nz) { P.push([r, z, nr, nz]); }
+    for (i = 0, n = mobile ? 10 : 16; i <= n; i++) { var t = Math.PI * (1 - i / n); add(1.072 + Math.cos(t) * 0.028, 0.098 + Math.sin(t) * 0.04, Math.cos(t), Math.sin(t)); }
+    add(1.1, -0.15, 1, 0); for (i = 1; i <= 5; i++) { t = -Math.PI / 2 * i / 5; add(1.075 + Math.cos(t) * 0.025, -0.15 + Math.sin(t) * 0.025, Math.cos(t), Math.sin(t)); } add(0, -0.175, 0, -1);
+    P.unshift([1.044, 0.05, -1, 0]);
+    for (i = 0; i < P.length - 1; i++) for (var k = 0; k < S; k++) [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]].forEach(function (q) { var p = P[i + q[0]], b = (k + q[1]) / S * TAU, c = Math.cos(b), s = Math.sin(b); V(a, [p[0] * c, p[0] * s, p[1]], [p[2] * c, p[2] * s, p[3]], [0, 0, 1], 0); });
   })();
-  D.face = []; (function () { for (var k = 0; k < 64; k++) { var a = k / 64 * TAU, b = (k + 1) / 64 * TAU, R = 0.965; [[0, 0], [Math.cos(a) * R, Math.sin(a) * R], [Math.cos(b) * R, Math.sin(b) * R]].forEach(function (p) { V(D.face, [p[0], p[1], 0.055], [0, 0, 1], [1, 1, 1], 0); }); } })();
+  D.face = []; (function () { for (var k = 0; k < 96; k++) { var a = k / 96 * TAU, b = (k + 1) / 96 * TAU, R = 1.05; [[0, 0], [Math.cos(a) * R, Math.sin(a) * R], [Math.cos(b) * R, Math.sin(b) * R]].forEach(function (p) { V(D.face, [p[0], p[1], 0.055], [0, 0, 1], [1, 1, 1], 0); }); } })();
   // حلقه‌های باریک چرخان دور نشان؛ c.x زاویه
   D.orbit = []; (function () { var S = mobile ? 90 : 150, w = 0.012; for (var k = 0; k < S; k++) { var a = k / S * TAU, b = (k + 1) / S * TAU; for (var q = 0; q < 4; q++) { var o = q * Math.PI / 2, o2 = (q + 1) * Math.PI / 2; var P = function (t, r) { var n = [Math.cos(r) * Math.cos(t), Math.cos(r) * Math.sin(t), Math.sin(r)]; return { p: [Math.cos(t) + n[0] * w, Math.sin(t) + n[1] * w, n[2] * w], n: n, t: t / TAU }; }; [[a, o], [b, o], [b, o2], [a, o], [b, o2], [a, o2]].forEach(function (z) { var v = P(z[0], z[1]); V(D.orbit, v.p, v.n, [v.t, 0, 0], 0); }); } } })();
 
   /* ---------- سایه‌زن‌ها ---------- */
   var VQ = "attribute vec3 p;varying vec2 uv;void main(){uv=p.xy*.5+.5;gl_Position=vec4(p.xy,.99999,1.);}", H1 = "precision highp float;";
+  var STEPS = mobile ? 14 : 24;
+  // جنس براق برگهٔ نشان: رنگ خالص، نور کلیدی، بازتاب باریک و درخشش لبه
+  var GLOSS = "const vec3 KEY=vec3(-.41,.69,.597);vec3 gloss(vec3 b,vec3 N,vec3 V,float s){float d=max(dot(N,KEY),0.);vec3 H=normalize(KEY+V);float h=max(dot(N,H),0.);float f=pow(1.-max(dot(N,V),0.),4.);vec3 H2=normalize(vec3(.7,-.25,.66)+V);" +
+    "return b*(.5+.62*d)+vec3(.1,.16,.3)*b.b*d*.5+s*(vec3(1.,.98,.95)*(pow(h,90.)*.85+pow(h,16.)*.06)+vec3(.5,.65,1.)*pow(max(dot(N,H2),0.),40.)*.22+env(reflect(-V,N))*(.045+f*.5));}";
   var ENV = "vec3 env(vec3 r){float y=r.y*.5+.5;vec3 c=mix(vec3(.05,.07,.2),vec3(.28,.42,.95),smoothstep(.35,.95,y));c+=vec3(1.5,.85,.4)*smoothstep(.42,.0,y)*.55;vec2 q=vec2(atan(r.x,r.z),r.y);c+=vec3(2.1,2.,1.9)*smoothstep(.34,.1,abs(q.x+.8+sweep))*smoothstep(-.35,.1,r.y)*smoothstep(1.,.75,r.y);c+=vec3(1.5,1.3,1.1)*smoothstep(.2,.02,abs(q.x-1.15))*.8;return c;}";
   var P = {
     bg: [VQ, H1 + "varying vec2 uv;uniform vec2 res,hub;uniform float time,open;float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}" +
@@ -134,17 +136,21 @@
     nodes: ["attribute vec3 p,n,c;uniform mat4 vp;uniform float wave,ppu;uniform vec2 res;varying vec2 q;varying vec3 k;void main(){q=n.xy;k=c;vec4 a=vp*vec4(p,1.);float r=ppu*(c.x>.5?1.15:.24)*smoothstep(0.,1.,wave-c.y);a.xy+=n.xy*r/res*2.*a.w;gl_Position=a;}",
       H1 + "varying vec2 q;varying vec3 k;uniform float time;void main(){float d=length(q);float a=pow(max(0.,1.-d),2.6)*(.8+.25*sin(time*2.+k.z*20.));vec3 c=k.x>.5?vec3(1.,.55,.2):vec3(1.,.8,.5);if(k.x>.5){float r=fract(time*.5);a+=smoothstep(.07,0.,abs(d-r))*(1.-r)*.6;}gl_FragColor=vec4(c*a,0.);}"],
     beam: ["attribute vec4 p;uniform vec2 res;varying vec2 k;void main(){k=p.zw;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.);}", H1 + "varying vec2 k;uniform float time,power,hot,len;void main(){float s=1.-abs(k.y);float core=smoothstep(.72,1.,s),g=s*s*s;float q=fract(k.x*len/170.-time*.75);float pl=smoothstep(.55,1.,q)*smoothstep(1.,.97,q);float w=.6+.4*sin(k.x*len*.06-time*5.+sin(k.x*9.+time));vec3 c=vec3(1.,.5,.2)*g*(.34+hot*.4)*w+vec3(1.,.82,.5)*core*(.55+hot*.4)+vec3(1.,.93,.75)*pl*(core*1.2+g*.5);gl_FragColor=vec4(c*power*smoothstep(0.,.06,k.x),0.);}"],
-    gold: ["attribute vec3 p,n;uniform mat4 vp;uniform mat3 rot;uniform float k;varying vec3 vn,w;void main(){w=rot*p*k;vn=rot*n;gl_Position=vp*vec4(w,1.);}", H1 + "varying vec3 vn,w;uniform vec3 eye;uniform float sweep,open;" + ENV + "void main(){vec3 N=normalize(vn),V=normalize(eye-w);if(dot(N,V)<0.)N=-N;vec3 R=env(reflect(-V,N));float f=pow(1.-max(dot(N,V),0.),4.);vec3 c=vec3(.95,.62,.24)*(.16+R*.95)+R*f*.5+vec3(1.,.6,.2)*open*.12;gl_FragColor=vec4(c,1.);}"],
+    rim: ["attribute vec3 p,n;uniform mat4 vp;uniform mat3 rot;uniform float k;varying vec3 vn,w;void main(){w=rot*p*k;vn=rot*n;gl_Position=vp*vec4(w,1.);}", H1 + "varying vec3 vn,w;uniform vec3 eye;uniform float sweep,open;" + ENV + GLOSS +
+      "void main(){vec3 N=normalize(vn),V=normalize(eye-w);vec3 c=gloss(vec3(.0,.03,.86),N,V,1.)+vec3(1.,.6,.25)*open*.1;gl_FragColor=vec4(min(c,vec3(1.2)),1.);}"],
     face: ["attribute vec3 p,n;uniform mat4 vp;uniform mat3 rot;uniform float k;varying vec3 w,lv;varying vec2 q;uniform vec3 eye;void main(){w=rot*p*k;q=p.xy;vec3 v=eye-w;lv=vec3(dot(v,rot[0]),dot(v,rot[1]),dot(v,rot[2]));gl_Position=vp*vec4(w,1.);}",
-      // نشان برجسته: رنگ‌ها و شکل همان فایل رسمی است، فقط ضخامت و نور می‌گیرد
-      "#extension GL_OES_standard_derivatives : enable\n" + H1 + "varying vec3 w,lv;varying vec2 q;uniform mat3 rot;uniform vec3 eye;uniform sampler2D logo;uniform float sweep,time,open;" + ENV +
-      "vec2 U(vec2 a){return vec2(a.x,-a.y)*.5*.985+.5;}float ink(vec2 a,float b){vec3 c=texture2D(logo,U(a),b).rgb;return smoothstep(.14,.5,1.-min(c.r,min(c.g,c.b)))*step(length(a),.93);}" +
-      "void main(){vec3 v=normalize(lv);vec2 o=v.xy/max(v.z,.3)*.05;vec2 hit=q;float found=0.,lay=0.;for(int i=0;i<9;i++){float f=float(i)/8.;vec2 a=q-o*(f-1.)*1.;float m=step(.5,ink(a,-.5))*(1.-found);hit=mix(hit,a,m);lay=mix(lay,f,m);found+=m;}" +
-      "vec3 base=texture2D(logo,U(hit),-.6).rgb;vec2 e=vec2(.011,0.);vec2 g=vec2(ink(hit+e,1.5)-ink(hit-e,1.5),ink(hit+e.yx,1.5)-ink(hit-e.yx,1.5));float soft=found>.5?0.:ink(q+vec2(-.018,.026),3.2);" +
-      "vec3 N=normalize(rot*normalize(vec3(-g*(found>.5?.75:.1),1.))),V=normalize(eye-w);vec3 L=normalize(vec3(-.45,.75,.65));float d=max(dot(N,L),0.);vec3 R=env(reflect(-V,N));vec3 c;" +
-      "if(found>.5){float sat=max(base.r,max(base.g,base.b))-min(base.r,min(base.g,base.b));c=base*(.62+.55*d)*mix(1.,.5,step(.06,lay))+R*(.1+.12*sat);float red=smoothstep(.35,.7,base.r-max(base.g,base.b));c+=vec3(1.,.28,.05)*red*(.28+.16*sin(time*3.+q.y*14.)+.1*sin(time*7.3+q.x*9.)+open*.2);}" +
-      "else{c=vec3(.93,.94,.965)*(.64+.34*d)*(1.-soft*.34);c+=R*.075;}" +
-      "float r=length(q);c*=mix(.62,1.,smoothstep(.965,.9,r));gl_FragColor=vec4(min(c,vec3(1.15)),1.);}"],
+      // نشان برجسته: شکل و رنگ از خود فایل نشان است؛ نقشهٔ برجستگی (relief: نرمال در rg، بلندی در b) گردی و ضخامت را می‌سازد و ink رنگ هر جزء را
+      H1 + "varying vec3 w,lv;varying vec2 q;uniform mat3 rot;uniform vec3 eye;uniform sampler2D relief,ink;uniform float sweep,time,open;" + ENV + GLOSS +
+      "vec2 U(vec2 a){return vec2(a.x,-a.y)*.46860+.5;}float ht(vec2 a){return texture2D(relief,U(a),-.7).b;}" +
+      "void main(){vec3 v=normalize(lv);vec2 o=v.xy/max(v.z,.35)*.082;" +
+      // پرتو از بالاترین لایه پایین می‌آید تا به سطح برجسته برسد
+      "float t=1.,pt=1.,ph=0.,h=0.;vec2 a=q+o,pa=a;for(int i=0;i<" + STEPS + ";i++){t=1.-float(i)/" + (STEPS - 1) + ".;a=q+o*t;h=ht(a);if(h>=t)break;pt=t;pa=a;ph=h;}" +
+      "float d1=h-t,d0=pt-ph,m=clamp(d0/max(d0+d1,.0001),0.,1.);vec2 hit=h>=t&&t>.001?mix(pa,a,m):q;vec4 f=texture2D(relief,U(hit),-.6);float k=smoothstep(.1,.3,f.b);" +
+      "vec2 g=(f.rg*255.-128.)/127.;vec3 N=normalize(rot*vec3(g,sqrt(max(.05,1.-dot(g,g))))),V=normalize(eye-w);vec3 base=texture2D(ink,U(hit),-.6).rgb;" +
+      "float red=smoothstep(.5,.9,base.r),soft=texture2D(relief,U(q+vec2(-.02,.03)),3.4).b,occ=texture2D(relief,U(q),2.6).b;" +
+      "float bend=smoothstep(.06,.5,length(g)),dark=1.-max(base.r,base.b);vec3 c=gloss(base,N,V,mix(.14,.9,bend)*mix(1.,.5,dark))+vec3(1.,.22,.03)*red*step(length(hit),.95)*(.1+.07*sin(time*3.+q.y*14.)+.05*sin(time*7.3+q.x*9.)+open*.16);" +
+      "vec3 F=normalize(rot*vec3(0.,0.,1.));float d=max(dot(F,KEY),0.);vec3 pl=vec3(.95,.96,.985)*(.72+.27*d)*(1.-soft*.42)*(1.-occ*.16)+env(reflect(-V,F))*.05;" +
+      "c=mix(pl,c,k);float r=length(q);c*=mix(.55,1.,smoothstep(1.05,1.0,r));gl_FragColor=vec4(min(c,vec3(1.15)),1.);}"],
     orbit: ["attribute vec3 p,n,c;uniform mat4 vp;uniform mat3 rot;uniform float k;varying vec3 vn,w;varying float t;void main(){w=rot*(normalize(vec3(p.xy,.0001))*k+(p-normalize(vec3(p.xy,.0001))));vn=rot*n;t=c.x;gl_Position=vp*vec4(w,1.);}", H1 + "varying vec3 vn,w;varying float t;uniform float time,sp,alpha;void main(){float q=fract(t-time*sp);float h=pow(q,14.)+pow(fract(q+.5),22.)*.6;vec3 c=vec3(.85,.56,.24)*(.28+.5*max(vn.y,0.))+vec3(1.,.86,.55)*h*2.;gl_FragColor=vec4(c*alpha*smoothstep(1.1,1.2,length(w.xy)),0.);}"],
     mote: ["attribute vec3 p;uniform mat4 vp;uniform float time,px,top,wave;varying float a;void main(){float h=fract(p.y+time*(.03+.05*p.z));float an=p.x*6.283+h*2.6+time*.05;float r=mix(8.5*sqrt(fract(p.x*7.3+p.y*3.1)),1.2,smoothstep(0.,1.,h));vec3 w=vec3(cos(an)*r,h*top*1.15,sin(an)*r*.85);a=sin(h*3.1416)*(.4+.6*sin(time*2.+p.x*40.)*.5+.3)*smoothstep(2.,9.,wave);gl_Position=vp*vec4(w,1.);gl_PointSize=px*(.45+p.z);}", "precision mediump float;varying float a;void main(){float k=max(0.,1.-length(gl_PointCoord-.5)*2.);gl_FragColor=vec4(vec3(1.,.74,.36)*k*k*a,0.);}"],
     spot: ["attribute vec3 p;uniform vec2 at,size;varying vec2 q;void main(){q=p.xy;gl_Position=vec4(at+p.xy*size,0.,1.);}", H1 + "varying vec2 q;uniform vec3 tint;uniform float hole;void main(){float d=length(q);float a=hole>0.?smoothstep(.09,0.,abs(d-.88))*.9+smoothstep(.5,0.,abs(d-.6))*.12:pow(max(0.,1.-d),2.4);gl_FragColor=vec4(tint*a,0.);}"],
@@ -170,18 +176,18 @@
   function mesh(k) { var b = bufs[k]; gl.bindBuffer(gl.ARRAY_BUFFER, b.b); [1, 2, 3].forEach(function (i) { gl.enableVertexAttribArray(i); }); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 40, 36); gl.drawArrays(gl.TRIANGLES, 0, b.n); }
   function solo() { [1, 2, 3].forEach(function (i) { gl.disableVertexAttribArray(i); }); }
 
-  var tex = null, small = [], logo = null, W = 0, H = 0, pw = 0, ph = 0, quality = 1;
+  var tex = null, small = [], relief = null, ink = null, W = 0, H = 0, pw = 0, ph = 0, quality = 1;
   function makeTex(w, h, fmt) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, w, h, 0, fmt, gl.UNSIGNED_BYTE, null); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); return t; }
   function targets() {
     if (tex) gl.deleteTexture(tex); small.forEach(function (s) { gl.deleteTexture(s.t); gl.deleteFramebuffer(s.f); });
     tex = makeTex(pw, ph, gl.RGB); small = [4, 4, 14, 14].map(function (k) { var w = Math.max(2, Math.round(pw / k)), h = Math.max(2, Math.round(ph / k)), t = makeTex(w, h, gl.RGBA), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t: t, f: f, w: w, h: h }; });
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  function makeLogo() {
-    var c = document.createElement("canvas"), x = c.getContext("2d"), S = 1024; c.width = c.height = S; x.fillStyle = "#fff"; x.fillRect(0, 0, S, S); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, S, S);
-    logo = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, logo); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  function texture(src) {
+    var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t;
   }
+  function makeLogo() { relief = texture(art[0]); ink = texture(art[1]); }
 
   /* ---------- دوربین‌ها ---------- */
   // c نقطه‌ای از صحنه که باید در (sx,sy) صفحه دیده شود؛ ppu پیکسل بر واحد در همان فاصله
@@ -207,7 +213,7 @@
     var ppu = (nar ? Math.min(W * 1.24, H * 0.62) : Math.min(W * 0.62, H * 1.02)) / 16.4 * (1 - 0.05 * op), pitch = lerp(0.42, nar ? 0.98 : 0.74, fly) - op * 0.07 + my * 0.05, yaw = lerp(0.55, 0, fly) + mx * 0.11 + Math.sin(clock * 0.17) * 0.035;
     var drop = nar ? H * 0.43 : H * 0.335, top = drop / (ppu * Math.cos(pitch)), c = [lerp(HOME[0], 0, fly), lerp(0.4, top, fly), lerp(HOME[1], 0, fly)], zoom = lerp(3.1, 1, fly);
     var cam = view(c, hx, lerp(H * 0.52, hy, fly), ppu * zoom, 26, pitch, yaw, 3, 120);
-    common = { vp: cam.m, time: clock, wave: wave, open: op + flash * 0.6, home: HOME, lift: op * 0.8 + 0.25 * Math.sin(clock * 1.6), res: [W, H], top: top, ppu: ppu * zoom, hub: [hx / W, 1 - hy / H], grow: smooth(2.1, 4.4, clock), tex: 0, logo: 0 };
+    common = { vp: cam.m, time: clock, wave: wave, open: op + flash * 0.6, home: HOME, lift: op * 0.8 + 0.25 * Math.sin(clock * 1.6), res: [W, H], top: top, ppu: ppu * zoom, hub: [hx / W, 1 - hy / H], grow: smooth(2.1, 4.4, clock), tex: 0, relief: 0, ink: 1 };
     gl.viewport(0, 0, pw, ph); gl.activeTexture(gl.TEXTURE0); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     use("cols"); mesh("cols");
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.BLEND);
@@ -227,7 +233,7 @@
       if (flash > 0.01) { use("spot"); set("hole", 1); g = R * (1.1 + (1 - flash) * 5); set("at", [hx / W * 2 - 1, 1 - hy / H * 2]); set("size", [g / W * 2, g / H * 2]); set("tint", [flash, flash * 0.75, flash * 0.4]); mesh("full"); }
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND);
       var mc = view([0, 0, 0], ex, ey, RR / 1.06, 7.5, 0, 0, 3, 14); common.vp = mc.m; common.eye = mc.eye; common.sweep = sweep; common.rot = rot(ny, nx); common.k = 1;
-      use("gold"); mesh("rim"); gl.bindTexture(gl.TEXTURE_2D, logo); use("face"); mesh("face");
+      use("rim"); mesh("rim"); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ink); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, relief); use("face"); mesh("face");
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); var oa = smooth(3, 4.2, clock);
       if (oa > 0) [[1.24, 0.5, 1.12, 0.09], [1.36, -0.75, 0.95, -0.07], [1.5, 0.15, 1.32, 0.055]].forEach(function (o, i) { common.rot = rot(o[1] + Math.sin(clock * (0.3 + i * 0.07) + i) * 0.35 + mx * 0.3, o[2] + Math.cos(clock * 0.26 + i * 2) * 0.14); use("orbit"); set("k", o[0] * (1 + flash * 0.25) * lerp(0.8, 1, oa)); set("sp", o[3]); set("alpha", oa); mesh("orbit"); });
       gl.disable(gl.DEPTH_TEST);
@@ -284,5 +290,6 @@
     canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; if (!done) { intro.classList.remove("is-3d"); done = true; } }); // بازگشت به نشان ساده
   }
   function start() { try { begin(); } finally { intro.classList.remove("is-wait"); } }
-  if (img.complete && img.naturalWidth) start(); else { img.addEventListener("load", start, { once: true }); }
+  var wait = 2, art = ["logo-ilam-relief.png", "logo-ilam-ink.png"].map(function (f) { var i = new Image(); i.onload = function () { if (!--wait) start(); }; i.src = "assets/img/" + f + "?v=1"; return i; });
+
 })();
