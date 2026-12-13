@@ -418,24 +418,20 @@ body.quiz-mode main { padding-top: 10px; }
   .chapter--navy2 .topic { font-size: 13px; padding: 7px 13px; }
 }
 @media (min-width: 761px) and (max-width: 960px) { .chapter--navy2 .ideas.is-3d .ideas__cap { min-height: 76px; } }
-/* ---------- تایمر سه‌بعدی مسابقه ---------- */
+/* ---------- زمان‌سنج رسمی مسابقه (assets/js/contest-timer.js) ---------- */
 
 #tech-list > * { min-width: 0; }
-.card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 8px; }
-.card__top > div:first-child { flex: 1 1 170px; }
-.ctimer { width: 330px; max-width: 100%; flex: 0 1 330px; text-align: center; }
-.card .ctimer__cap { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 0; }
-.ctimer__stage { position: relative; aspect-ratio: 330 / 112; }
-.ctimer__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; filter: drop-shadow(0 10px 9px rgba(13,27,69,.28)); }
-.ctimer.is-3d canvas { display: block; }
-.ctimer.is-3d .ctimer__flat { display: none; }
-.ctimer__flat { height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink-navy); font-size: 30px; font-weight: 800; }
-.ctimer__flat b { background: var(--ink-navy); color: #fff; border-radius: 12px; padding: 4px 14px; min-width: 70px; }
-.ctimer__flat i { font-style: normal; }
-.ctimer__labs { display: grid; grid-template-columns: repeat(3, 1fr); width: 86%; margin: 2px auto 0; font-size: 12.5px; font-weight: 700; line-height: 1.6; color: var(--ink-navy); }
+.ctimer { margin: 16px 0 18px; border: 1px solid #cfd6e6; border-radius: 10px; overflow: hidden; background: #fff; text-align: center; color: var(--ink-navy); }
+.ctimer__cap { background: var(--ink-navy); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.7; padding: 8px 14px; }
+.ctimer__row { display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 0 12px; }
+.ctimer__cell + .ctimer__cell { border-inline-start: 1px solid #dde2ee; }
+.ctimer__cell b { display: block; font-size: clamp(28px, 7.5vw, 36px); font-weight: 800; line-height: 1.35; }
+.ctimer__cell span { display: block; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.ctimer__end { border-top: 1px solid #dde2ee; background: #f4f6fb; font-size: 13.5px; line-height: 1.8; padding: 7px 14px; color: var(--muted); text-wrap: balance; }
+.ctimer__end b { color: var(--ink-navy); font-weight: 700; }
 .ctimer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.ctimer.is-ended .ctimer__cap { color: #a3271a; font-weight: 700; }
-@media (max-width: 640px) { .ctimer { margin: 0 auto; } }
+.ctimer.is-ended .ctimer__cap { background: #a3271a; }
+.ctimer.is-ended .ctimer__cell b { color: var(--muted); }
 /* ---------- «گنج زیر زاگرس» در ابتدای صفحهٔ اصلی (assets/js/zagros3d.js) ---------- */
 .hero--home.is-3d { background: radial-gradient(60% 78% at 29% 46%, #2a4591 0%, #1a2f6d 42%, rgba(13,27,69,0) 100%), #0b1740; }
 @media (max-width: 900px) { .hero--home.is-3d { background: radial-gradient(95% 34% at 50% 62%, #2a4591 0%, #1a2f6d 50%, rgba(13,27,69,0) 100%), #0b1740; } }
