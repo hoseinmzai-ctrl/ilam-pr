@@ -1,6 +1,6 @@
 /*
  * صفحهٔ هر مسابقهٔ فناورانه: معرفی، فایل PDF آموزشی، ثبت‌نام و آزمون.
- * آزمون: هر بار یک سؤال، ۴۵ ثانیه برای هر سؤال، سقف کل متناسب با تعداد سؤال، قفل پاسخ پس از انتخاب، رفتن خودکار به سؤال بعد،
+ * آزمون: هر بار یک سؤال، ۶۰ ثانیه برای هر سؤال، سقف کل متناسب با تعداد سؤال، قفل پاسخ پس از انتخاب، رفتن خودکار به سؤال بعد،
  * بدون بازگشت؛ پس از بارگذاری مجدد از همان‌جا ادامه می‌یابد. سؤال‌ها از سرور می‌آیند و پاسخ‌نامه فقط در سرور است. نمره و رتبه به شرکت‌کننده نمایش داده نمی‌شود.
  * فیلد «کد ملی» در این فرم کد اختصاصی شرکت‌کننده است و اعتبارسنجی کد ملی واقعی روی آن اجرا نمی‌شود.
  */
@@ -8,7 +8,7 @@
   "use strict";
   var S = window.SITE || {}, U = window.UI, el = U.el, fa = U.fa;
   var $ = function (id) { return document.getElementById(id); };
-  var Q_MS = 45000, ADV_MS = 900, RING = 119.38, KEYS = ["الف", "ب", "ج", "د"];
+  var Q_MS = 60000, ADV_MS = 900, RING = 119.38, KEYS = ["الف", "ب", "ج", "د"];
 
   var id = new URLSearchParams(location.search).get("id");
   var C = null;
@@ -20,8 +20,8 @@
   $("c-desc").textContent = C.desc;
   if (C.sample) $("c-sample").hidden = false;
 
-  function totalMs(n) { return Math.ceil(n * 46 / 60) * 60000; } // ۴۵ ثانیه برای هر سؤال + مکث میان سؤال‌ها
-  if (C.questions) $("c-rules").textContent = fa(C.questions) + " سؤال چهارگزینه‌ای؛ برای هر سؤال ۴۵ ثانیه وقت دارید و کل آزمون حداکثر " + fa(totalMs(C.questions) / 60000) + " دقیقه است.";
+  function totalMs(n) { return Math.ceil(n * 61 / 60) * 60000; } // ۶۰ ثانیه برای هر سؤال + مکث میان سؤال‌ها
+  if (C.questions) $("c-rules").textContent = fa(C.questions) + " سؤال چهارگزینه‌ای؛ برای هر سؤال ۶۰ ثانیه وقت دارید و کل آزمون حداکثر " + fa(totalMs(C.questions) / 60000) + " دقیقه است.";
 
   // فایل آموزشی
   var pdfBtn = $("c-pdf");
@@ -90,7 +90,7 @@
       for (var i = 0; i < n; i++) order.push(i);
       for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = order[j]; order[j] = order[k]; order[k] = t; }
       var now = Date.now();
-      state = { v: 1, code: code, token: r.token, first: first, questions: r.questions, order: order, idx: 0, shownAt: now,
+      state = { v: 1, code: code, token: r.token, questions: r.questions, order: order, idx: 0, shownAt: now,
                 deadline: now + totalMs(n), answers: new Array(n).fill(null), times: new Array(n).fill(null), phase: "quiz" };
       save(); startQuiz();
     }, function () { btn.disabled = false; btn.textContent = "شروع آزمون"; err.textContent = "ارتباط با سرور برقرار نشد."; err.hidden = false; });
@@ -180,7 +180,7 @@
     view("c-submit"); $("s-error").hidden = true;
     U.api({ action: "contestSubmit", contestId: C.id, code: state.code, token: state.token, answers: toOriginal(state.answers), times: toOriginal(state.times) }).then(function (r) {
       if (r && r.ok) {
-        state = { v: 1, phase: "done", first: state.first }; // نمره عمداً نگه داشته و نمایش داده نمی‌شود
+        state = { v: 1, phase: "done" }; // نمره عمداً نگه داشته و نمایش داده نمی‌شود
         save(); showResult();
       } else if (r && (r.error === "BAD_TOKEN" || r.error === "NOT_FOUND")) {
         $("s-text").textContent = "این نشست آزمون معتبر نیست. با روابط عمومی تماس بگیرید."; $("s-retry").hidden = true; $("s-error").hidden = false;
@@ -193,9 +193,8 @@
     if (tries <= 3) setTimeout(function () { if (state && state.phase === "submit") submit(); }, 4000 * tries);
   }
   $("s-retry").addEventListener("click", function () { tries = 0; submit(); });
-  function showResult() {
+  function showResult() { // نام شرکت‌کننده عمداً نمایش داده نمی‌شود؛ متن ثابت در contest.html است
     view("c-result");
-    $("res-name").textContent = (state.first || "") + " گرامی";
   }
   $("res-new").addEventListener("click", function () {
     if (confirm("پاسخ‌های شما ثبت شده است. صفحه برای شرکت‌کنندهٔ دیگر آماده شود؟")) { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); }
