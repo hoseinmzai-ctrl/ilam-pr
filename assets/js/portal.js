@@ -62,7 +62,11 @@
   }
   function openAch(a) {
     openModal(function (inner) {
-      inner.appendChild(media(a, "modal__media"));
+      var pic = media(a, "modal__media");
+      if (a.image && !a.video) { // تصویر پر از نوشته است؛ با لمس، اندازهٔ کامل باز می‌شود
+        var full = el("a", { "class": "modal__full", href: a.image, target: "_blank", rel: "noopener", "aria-label": "بزرگ‌نمایی تصویر: " + a.title });
+        full.appendChild(pic); full.appendChild(el("span", { "class": "modal__zoom" }, "بزرگ‌نمایی تصویر")); inner.appendChild(full);
+      } else inner.appendChild(pic);
       var body = el("div", { "class": "modal__body" });
       var meta = el("div", { "class": "meta" }); meta.appendChild(U.badge(a.category || "")); if (a.sample) meta.appendChild(U.sample());
       body.appendChild(meta);
