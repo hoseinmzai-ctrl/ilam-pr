@@ -131,12 +131,11 @@ window.SITE = {
   // گالری: نشانی تصاویر رسمی (مثلاً assets/img/gallery/1.jpg) و توضیح. تا خالی است، کادرهای جای‌نگهدار نمایش داده می‌شوند.
   GALLERY: [],
 
-  // راه‌های تماس (همه نمونه)
+  // راه‌های تماس. ltr: عدد یا نشانی لاتین چپ‌به‌راست نمایش داده شود؛ href: پیوند
   CONTACT: [
-    { sample: true, label: "تلفن روابط عمومی", value: "شمارهٔ تلفن" },
-    { sample: true, label: "نشانی", value: "نشانی ادارهٔ منطقه" },
-    { sample: true, label: "ساعت پاسخ‌گویی", value: "روزها و ساعت کاری" },
-    { sample: true, label: "پیام‌رسان رسمی", value: "شناسه یا شماره" }
+    { label: "آدرس", value: "ایلام، بلوار شهید بهشتی، شرکت ملی پخش فرآورده‌های نفتی" },
+    { label: "کد پستی", value: "۶۹۳۱۴-۱۵۹۵۱", ltr: true },
+    { label: "آدرس سایت", value: "ilam.niopdc.ir", href: "https://ilam.niopdc.ir/", ltr: true }
   ]
 };
 
