@@ -51,7 +51,7 @@ body.nav-reveal .nav a { opacity: 1; transform: none; transition: opacity .35s e
 .ach-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .ach-card__media { aspect-ratio: 16/9; background: linear-gradient(135deg, #dfe7f7, #cbd8f1); position: relative; display: grid; place-items: center; color: #41548a; font-size: 13.5px; }
 .ach-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ach-card__media::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.28) 18px 36px); pointer-events: none; }
+.ach-card__media:not(:has(img, video))::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.28) 18px 36px); pointer-events: none; }
 .ach-card__body { padding: 18px 20px 20px; }
 .ach-card__body h3 { margin: 6px 0 4px; color: var(--ink-navy); font-size: 17px; line-height: 1.8; }
 .ach-card__body p { margin: 0; color: var(--muted); font-family: var(--text); font-weight: 400; font-size: 14px; line-height: 2; }
