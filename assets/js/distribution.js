@@ -81,8 +81,8 @@
   // دستگاه بدون WebGL: تصویر ثابت همان مدل (assets/img/still-*.webp) به‌جای جای خالی
   function still(root, view, name, small) {
     var p = document.createElement("picture"), i = document.createElement("img"); p.className = "gl-still";
-    if (small) { var s = document.createElement("source"); s.media = "(max-width: 760px)"; s.srcset = "assets/img/still-" + small + ".webp?v=1"; p.appendChild(s); }
-    i.alt = ""; i.src = "assets/img/still-" + name + ".webp?v=1"; p.appendChild(i); view.appendChild(p); root.classList.add("is-still");
+    if (small) { var s = document.createElement("source"); s.media = "(max-width: 760px)"; s.srcset = "assets/img/still-" + small + ".webp?v=2"; p.appendChild(s); }
+    i.alt = ""; i.src = "assets/img/still-" + name + ".webp?v=2"; p.appendChild(i); view.appendChild(p); root.classList.add("is-still");
   }
   window.GL3D = { Mesh: Mesh, hex: hex, C: C, still: still }; // مشترک با ideas3d.js
 

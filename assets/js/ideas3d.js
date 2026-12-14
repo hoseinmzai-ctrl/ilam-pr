@@ -84,6 +84,40 @@
       };
       return m;
     },
+    // ۴. لایروبی مخزن: مخزن شفاف، لجن و آب کف، دستگاه لایروب، و سه جزء جداشده
+    ch4: function () {
+      var m = model(), s = m.s, g = m.g = new Mesh(), X = 0.2, R = 0.6, mud = hex("#5b3c22"), oil = hex("#f0a03c"), wat = hex("#2f7fd0"), bot = new Mesh(), lay = new Mesh(), i, a;
+      s.cyl(X, 0, 0, R + 0.06, 0.07, 40, C.navy); s.cyl(X, 1.16, 0, R + 0.05, 0.07, 40, C.gold, null, 0.3); s.cyl(X, 1.23, 0, R + 0.02, 0.2, 40, C.navy, 0.16); s.cyl(X, 1.42, 0, 0.15, 0.15, 20, C.red);
+      for (i = 0; i < 6; i++) { a = i / 6 * TAU + 0.5; s.cyl(X + Math.cos(a) * (R + 0.01), 0.06, Math.sin(a) * (R + 0.01), 0.022, 1.12, 8, C.white); }
+      g.cyl(X, 0.07, 0, R, 1.1, 40, ICE);
+      // لایهٔ کف به شکل قطاع؛ جلوی دستگاه باز می‌شود تا کف پاک‌شده دیده شود
+      function layer(h0, h1, from, to, col, e) {
+        var n = 44, r = R - 0.03;
+        function top(t) { return h0 + (h1 - h0) * Math.min(1, (t - from) / 0.5, (to - t) / 0.7) + (col === mud ? Math.sin(t * 9) * 0.012 : 0); }
+        for (var j = 0; j < n; j++) {
+          var p = from + (to - from) * j / n, q = from + (to - from) * (j + 1) / n, c = (p + q) / 2, P = [Math.sin(p) * r, Math.cos(p) * r], Q = [Math.sin(q) * r, Math.cos(q) * r], u = top(p), v = top(q);
+          lay.quad([0, u, 0], [P[0], u, P[1]], [Q[0], v, Q[1]], [0, v, 0], [0, 1, 0], col, e); lay.quad([P[0], h0, P[1]], [Q[0], h0, Q[1]], [Q[0], v, Q[1]], [P[0], u, P[1]], [Math.sin(c), 0, Math.cos(c)], col, e);
+        }
+      }
+      layer(0, 0.24, 0.5, 5.6, mud, 0.15); layer(0.19, 0.31, 1.5, 4.9, wat, 0.35); layer(0.27, 0.36, 2.3, 4.5, oil, 0.35);
+      for (i = 0; i < 5; i++) { a = 0.95 + i * 0.16; lay.ball(Math.sin(a) * (0.22 + i % 3 * 0.13), 0.2, Math.cos(a) * (0.22 + i % 3 * 0.13), 0.05, hex("#7a5638")); }
+      s.cyl(X, 0.07, 0, R - 0.02, 0.012, 40, hex("#c9d4ec"));
+
+      // دستگاه: بدنه، زنجیر چرخ، چراغ و سر مکش؛ دور مرکز مخزن می‌گردد
+      bot.box(0, 0.06, 0.3, 0.3, 0.14, 0.22, C.red); bot.box(-0.03, 0.2, 0.3, 0.14, 0.08, 0.14, C.white); bot.box(0, 0, 0.19, 0.36, 0.1, 0.06, C.dark); bot.box(0, 0, 0.41, 0.36, 0.1, 0.06, C.dark); bot.box(0.22, 0, 0.3, 0.07, 0.07, 0.3, C.steel); bot.ball(0.16, 0.15, 0.3, 0.035, hex("#ffe9b8"), 1);
+      bot.wire(curve([-0.15, 0.14, 0.3], [-0.2, 0.62, 0.12], [0, 0.85, 0], 12), 0.032, C.gold);
+      // خروجی: لوله و سه ظرف هیدروکربن، آب و لجن فشرده
+      s.wire(curve([X - R, 0.8, 0.1], [-0.72, 0.95, 0.15], [-0.66, 0.5, 0.2], 10), 0.04, C.gold);
+      s.cyl(-0.64, 0, -0.2, 0.14, 0.34, 20, oil, null, 0.25); s.cyl(-0.66, 0, 0.16, 0.14, 0.34, 20, wat, null, 0.25); s.cyl(-0.64, 0.34, -0.2, 0.145, 0.03, 20, C.white); s.cyl(-0.66, 0.34, 0.16, 0.145, 0.03, 20, C.white);
+      s.box(-0.5, 0, 0.5, 0.2, 0.12, 0.18, mud); s.box(-0.28, 0, 0.64, 0.2, 0.12, 0.18, mud); s.box(-0.4, 0.12, 0.57, 0.2, 0.12, 0.18, hex("#7a5638"));
+      M.ch4bot = bot; M.ch4lay = lay;
+      m.extra = function (o, t) {
+        var x = o.x + Math.cos(o.a) * X * o.k, z = o.z - Math.sin(o.a) * X * o.k, b = o.a + t * 0.45;
+        put("ch4lay", { x: x, y: o.y + 0.08 * o.k, z: z, a: b, k: o.k });
+        put("ch4bot", { x: x, y: o.y + 0.08 * o.k, z: z, a: b, k: o.k });
+      };
+      return m;
+    },
     // چالش نمونه یا بدون مدل: علامت پرسش
     other: function () {
       var m = model(), p = [], i, t;
@@ -218,7 +252,7 @@
     if (document.body.classList.contains("intro-play")) { last = now; raf = requestAnimationFrame(loop); return; } // پشت صفحهٔ آغازین کاری انجام نشود
     var dt = (now - last) / 1000;
     if (!mobile || dt > 0.03) {
-      last = now; dt = Math.min(dt, 0.06); clock += dt; flash *= Math.exp(-dt * 2.2); sway = Math.sin(clock * 0.3) * 0.07;
+      last = now; dt = Math.max(0.001, Math.min(dt, 0.06)); clock += dt; flash *= Math.exp(-dt * 2.2); sway = Math.sin(clock * 0.3) * 0.07;
       if (!hover && !drag) { wait -= dt; if (wait <= 0) select(tour[(tour.indexOf(active) + 1) % tour.length], 5.5); }
       layout(dt); draw();
     }
