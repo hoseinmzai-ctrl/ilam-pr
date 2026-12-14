@@ -34,7 +34,7 @@
         <p id="c-sample" class="placeholder-note" hidden>این مسابقه نمونه است؛ عنوان، توضیح، فایل آموزشی و سؤال‌ها پس از دریافت از برگزارکننده جایگزین می‌شوند.</p>
 
         <div id="c-intro">
-          <ol class="stepper"><li aria-current="step">۱. مطالعهٔ فایل آموزشی</li><li>۲. ثبت‌نام</li><li>۳. آزمون</li></ol>
+          <ol id="c-steps" class="stepper"><li aria-current="step">۱. مطالعهٔ فایل آموزشی</li><li>۲. ثبت‌نام</li><li>۳. آزمون</li></ol>
           <div class="card">
             <h2 class="h3">فایل آموزشی مسابقه</h2>
             <p id="c-pdf-note"></p>
@@ -44,9 +44,12 @@
           </div>
           <div class="card" style="margin-top:16px">
             <h2 class="h3">شرکت در آزمون</h2>
+            <p id="c-closed" class="notice" role="status" hidden style="margin-top:12px"><b>مهلت شرکت در مسابقه به پایان رسیده است.</b></p>
+            <div id="c-join">
             <p><span id="c-rules">سؤال‌ها چهارگزینه‌ای است و برای هر سؤال ۶۰ ثانیه وقت دارید.</span> با انتخاب گزینه، پاسخ ثبت و قفل می‌شود و سؤال بعد خودکار می‌آید؛ بازگشت به سؤال قبلی ممکن نیست.</p>
             <p id="c-status" class="notice" hidden style="margin-top:12px"></p>
             <div class="btn-row" style="justify-content:flex-start;margin-top:14px"><button id="c-go" class="btn btn--red" type="button">شرکت در آزمون</button></div>
+            </div>
           </div>
         </div>
 
@@ -103,7 +106,7 @@
   <script src="assets/js/portal.js?v=7"></script>
   <script src="assets/js/pages.js?v=3"></script>
   <script src="assets/js/contest-clock.js?v=1"></script>
-  <script src="assets/js/contest.js?v=6"></script>
+  <script src="assets/js/contest.js?v=7"></script>
   <script src="assets/js/fx.js?v=4" defer></script>
 </body>
 </html>
