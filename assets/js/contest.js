@@ -39,9 +39,14 @@
   function msg(t, d) { $("m-title").textContent = t; $("m-text").textContent = d; view("c-message"); }
 
   /* پایان مهلت شرکت (endsAt در content.js)؛ آزمونی که پیش از پایان مهلت آغاز شده ادامه می‌یابد */
-  var OVER = "مهلت شرکت در این مسابقه به پایان رسیده است.";
+  var OVER = "مهلت شرکت در مسابقه به پایان رسیده است.";
   function over() { return !!(window.ContestClock && window.ContestClock.ended(C)); }
-  function lockIfOver() { if (!over()) return false; startBtn.disabled = true; startBtn.textContent = "شرکت در آزمون"; setStatus(OVER); return true; }
+  function lockIfOver() { // ورود به آزمون بسته و پیام پایان مهلت نمایش داده می‌شود؛ اگر ساعت دستگاه جلو بوده و اصلاح شود، ورود دوباره باز می‌شود
+    var o = over();
+    if ($("c-closed").hidden === o) { $("c-closed").hidden = !o; $("c-join").hidden = o; $("c-steps").hidden = o; $("c-pdf-note").hidden = o && !!C.pdf; }
+    if (o && !$("c-register").hidden && !$("r-start").disabled) view("c-intro"); // فرمِ بازمانده؛ ثبت‌نامِ در حال ارسال قطع نمی‌شود
+    return o;
+  }
 
   /* وضعیت مسابقه از سرور */
   var startBtn = $("c-go"), status = $("c-status");
@@ -57,10 +62,10 @@
       if (!r || !r.ok) { setStatus("ارتباط با سرور برقرار نشد."); return; }
       if (!r.ready) { setStatus("سؤال‌های این مسابقه هنوز بارگذاری نشده است."); return; }
       if (!r.open) { setStatus("ثبت‌نام این مسابقه در حال حاضر باز نیست."); return; }
-      if (lockIfOver()) return;
       startBtn.disabled = false; setStatus("");
     }, function () { startBtn.textContent = "شرکت در آزمون"; setStatus("ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید."); });
   }
+  lockIfOver();
   setInterval(lockIfOver, 1000);
   startBtn.addEventListener("click", function () { if (lockIfOver()) return; view("c-register"); $("r-first").focus(); });
   $("r-back").addEventListener("click", function () { view("c-intro"); });
@@ -70,7 +75,7 @@
   $("c-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var err = $("r-error"); err.hidden = true;
-    if (over()) { err.textContent = OVER; err.hidden = false; return; }
+    if (lockIfOver()) return;
     var first = $("r-first").value.replace(/\s+/g, " ").trim(), last = $("r-last").value.replace(/\s+/g, " ").trim();
     var phone = latin($("r-phone").value).replace(/\D/g, ""), code = latin($("r-code").value).replace(/[\s\-_]/g, "");
     var nameRe = /^[\p{L}\p{M}‌ .'\-]{2,40}$/u;
@@ -84,7 +89,7 @@
       if (!r || !r.ok) {
         var M = { ALREADY_SUBMITTED: "با این کد قبلاً در این مسابقه شرکت کرده‌اید.", ALREADY_STARTED: "آزمون با این کد قبلاً آغاز شده و امکان شروع دوباره نیست. با روابط عمومی تماس بگیرید.",
                   CLOSED: "ثبت‌نام این مسابقه باز نیست.", NOT_READY: "سؤال‌های این مسابقه هنوز بارگذاری نشده است.", INVALID: "اطلاعات واردشده معتبر نیست.", BUSY: "سرور شلوغ است؛ چند لحظه بعد تلاش کنید." };
-        err.textContent = M[r && r.error] || "ثبت‌نام ممکن نشد؛ دوباره تلاش کنید."; err.hidden = false; return;
+        err.textContent = (r && r.error === "CLOSED" && over() ? OVER : M[r && r.error]) || "ثبت‌نام ممکن نشد؛ دوباره تلاش کنید."; err.hidden = false; return;
       }
       var n = r.questions.length, order = [];
       for (var i = 0; i < n; i++) order.push(i);
