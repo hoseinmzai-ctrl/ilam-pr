@@ -134,7 +134,8 @@
     var box = $(id); if (!box) return; clear(box);
     (S.CONTACT || []).forEach(function (c) {
       var li = U.el("li"); li.appendChild(U.el("span", null, c.label));
-      var v = U.el("b", null, c.value + " "); if (c.sample) v.appendChild(U.sample());
+      var v = U.el("b", null, c.value + (c.sample ? " " : "")); if (c.ltr) v.dir = "ltr"; if (c.sample) v.appendChild(U.sample());
+      if (c.href) { var a = U.el("a", { href: c.href, target: "_blank", rel: "noopener noreferrer" }); a.appendChild(v); v = a; }
       li.appendChild(v); box.appendChild(li);
     });
   }
