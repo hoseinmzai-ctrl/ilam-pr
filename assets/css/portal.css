@@ -304,7 +304,7 @@ body.quiz-mode main { padding-top: 10px; }
 .hero--home.is-3d .hero__glow { display: none; }
 
 .hero--home.is-3d .hero__stage { display: block; }
-.hero--home.is-3d .hero__body { max-width: none; padding: 24px 0 18px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr auto auto; column-gap: 24px; min-height: calc(100vh - 108px); min-height: calc(100svh - 108px); }
+.hero--home.is-3d .hero__body { max-width: none; padding: 24px 0 18px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr auto auto; column-gap: 24px; min-height: calc(100vh - 71px); min-height: calc(100svh - 71px); }
 .hero--home.is-3d .hero__body::before { inset: 4% -8% 22% 44%; background: radial-gradient(closest-side, rgba(10,20,56,.78), rgba(10,20,56,.4) 60%, transparent); }
 .hero--home.is-3d :is(.eyebrow, h1, .lead) { grid-column: 1; text-align: right; }
 .hero--home.is-3d .eyebrow { grid-row: 2; font-size: 16px; }
@@ -383,7 +383,7 @@ body.quiz-mode main { padding-top: 10px; }
 }
 
 /* ---------- بازبینی طراحی: مدل‌ها در اندازهٔ متناسب، ترازها و رنگ‌ها یکدست ---------- */
-.hero--home { min-height: calc(100vh - 108px); min-height: calc(100svh - 108px); }
+.hero--home { min-height: calc(100vh - 71px); min-height: calc(100svh - 71px); }
 /* هر فصل در یک قاب دیده شود: عنوان، مدل و انتخاب‌ها کنار هم */
 .chapter--dist { background: linear-gradient(180deg, var(--ink-navy), #14296a 55%, var(--ink-navy)); padding: 48px 0 40px; }
 .chapter--navy2 { background: radial-gradient(70% 90% at 24% 50%, #1b3682 0, #12245c 55%, var(--ink-navy) 100%); }
