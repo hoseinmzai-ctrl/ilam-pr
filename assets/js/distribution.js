@@ -78,7 +78,13 @@
       this.box(x + w * 0.28, h, z - d * 0.2, 0.13, w * 0.42, 0.13, C.grey);
     }
   };
-  window.GL3D = { Mesh: Mesh, hex: hex, C: C }; // مشترک با ideas3d.js
+  // دستگاه بدون WebGL: تصویر ثابت همان مدل (assets/img/still-*.webp) به‌جای جای خالی
+  function still(root, view, name, small) {
+    var p = document.createElement("picture"), i = document.createElement("img"); p.className = "gl-still";
+    if (small) { var s = document.createElement("source"); s.media = "(max-width: 760px)"; s.srcset = "assets/img/still-" + small + ".webp?v=1"; p.appendChild(s); }
+    i.alt = ""; i.src = "assets/img/still-" + name + ".webp?v=1"; p.appendChild(i); view.appendChild(p); root.classList.add("is-still");
+  }
+  window.GL3D = { Mesh: Mesh, hex: hex, C: C, still: still }; // مشترک با ideas3d.js
 
   var root = document.getElementById("dist");
   if (!root) return;
@@ -86,7 +92,7 @@
   var buttons = [].slice.call(root.querySelectorAll("[data-stage]")), resetBtn = root.querySelector(".dist__reset");
   var gl = null;
   try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, stencil: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
-  if (!gl) return;
+  if (!gl) { still(root, view, "dist", "dist-m"); return; }
 
   /* ---------- مسیر بستهٔ جاده (نفتکش‌ها می‌روند و برمی‌گردند) ---------- */
   var KEY = [[2.6, 4], [-1, 4.4], [-5, 4], [-9.2, 4.5], [-12.6, 2.9], [-12.7, -0.3], [-9, -2], [-4.5, -1.7], [-0.4, -2.4], [3.4, -1.9], [4.9, 1]];
@@ -343,7 +349,7 @@
   }
 
   clock = 14.5; // شروع: نفتکش پیشرو در راه جایگاه
-  if (!setup()) return;
+  if (!setup()) { still(root, view, "dist", "dist-m"); return; }
   root.classList.add("is-3d");
   desc.textContent = desc.getAttribute("data-default");
   buttons.forEach(function (b) { b.disabled = false; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { select(b.getAttribute("data-stage")); }); });

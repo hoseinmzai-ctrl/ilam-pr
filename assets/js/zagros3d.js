@@ -2,17 +2,30 @@
  * ابتدای صفحهٔ اصلی: «گنج زیر زاگرس»
  * برشی از زمین ایلام با کوه قلاقیران، مخزن نفت و گاز در دل لایه‌های چین‌خورده، انبار نفت، صف نفتکش‌ها برای بارگیری
  * و اتوبانی که نفتکش‌های پرشده از آن راهی توزیع می‌شوند. WebGL2 خام، بدون کتابخانه و بدون فایل بیرونی.
- * بدون WebGL2 همان پس‌زمینهٔ سادهٔ صفحه می‌ماند؛ prefers-reduced-motion: تصویر ثابت.
+ * بدون WebGL2 همین صحنه با WebGL قدیمی کشیده می‌شود (سایه‌ها کمی ساده‌تر)؛ بدون هیچ WebGL یا روی دستگاه بسیار کند، فیلم کوتاه همین صحنه (assets/img/zagros.webm) می‌آید.
+ * prefers-reduced-motion: تصویر ثابت.
  */
 (function () {
   "use strict";
   var hero = document.getElementById("hero3d"); if (!hero) return;
-  var stage = hero.querySelector(".hero__stage"), old = hero.querySelector(".hero__canvas"), canvas = document.createElement("canvas"), gl = null;
-  canvas.className = "hero__gl"; canvas.setAttribute("aria-hidden", "true");
-  try { gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" }); } catch (e) { gl = null; }
-  if (!gl || !stage) return;
-  function mq(q) { return window.matchMedia && matchMedia(q).matches; }
+  var stage = hero.querySelector(".hero__stage"), canvas = document.createElement("canvas"), gl = null, v1 = false;
+  if (!stage) return;
   var reduce = mq("(prefers-reduced-motion: reduce)"), mobile = mq("(max-width: 760px), (pointer: coarse)");
+  canvas.className = "hero__gl"; canvas.setAttribute("aria-hidden", "true");
+  try {
+    var OPT = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" }; gl = canvas.getContext("webgl2", OPT);
+    if (!gl) { gl = canvas.getContext("webgl", OPT) || canvas.getContext("experimental-webgl", OPT); v1 = true; if (gl && !extensions()) gl = null; }
+  } catch (e) { gl = null; }
+  if (!gl) { film(); return; }
+  function extensions() { return gl.getExtension("WEBGL_depth_texture") && gl.getExtension("OES_standard_derivatives") && gl.getExtension("OES_element_index_uint"); }
+  // فیلم کوتاه همین صحنه، برای دستگاهی که سه‌بعدی ندارد یا از پس آن برنمی‌آید
+  function film() {
+    if (stage.querySelector("img.hero__film")) return; var img = document.createElement("img"); img.className = "hero__film"; img.alt = ""; img.src = "assets/img/zagros.webp?v=1"; stage.appendChild(img); if (reduce) return;
+    var v = document.createElement("video"); v.className = "hero__film"; v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.style.opacity = 0;
+    v.addEventListener("playing", function () { v.style.opacity = 1; img.style.opacity = 0; }); v.src = "assets/img/zagros.webm?v=1"; stage.appendChild(v);
+    function go() { var p = v.play(); if (p && p.catch) p.catch(function () { /* تصویر ثابت می‌ماند */ }); } go(); document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
+  }
+  function mq(q) { return window.matchMedia && matchMedia(q).matches; }
   var PI = Math.PI, TAU = PI * 2;
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function mix(a, b, t) { return a + (b - a) * t; }
@@ -244,7 +257,14 @@
   var SVS = "#version 300 es\nin vec3 a;uniform mat4 vp;uniform vec4 put;uniform vec2 rot;void main(){vec3 q=a*put.w;q=vec3(q.x*rot.x+q.z*rot.y,q.y,-q.x*rot.y+q.z*rot.x)+put.xyz;gl_Position=vp*vec4(q,1.);}", SFS = "#version 300 es\nprecision mediump float;out vec4 c;void main(){c=vec4(1.);}";
 
   var ATT = ["a", "n", "m", "c", "o"], prog = {}, U = null, M = {}, maps = {}, sm, dm, geo = null;
+  // همان شیدرها به زبان WebGL قدیمی؛ مقایسهٔ سایه دستی انجام می‌شود
+  function old(s, frag) {
+    s = s.replace("#version 300 es\n", "").replace("precision highp sampler2DShadow;", "").replace(/out vec4 (\w+);/, "").replace(/\bin (vec3|float) /g, frag ? "varying $1 " : "attribute $1 ").replace(/\bout (vec3|float) /g, "varying $1 ").replace(/sampler2DShadow/g, "sampler2D").replace(/\btexture\(/g, "shade(");
+    if (!frag) return s; s = s.replace(/\bcol=/g, "gl_FragColor=").replace("{c=vec4(1.)", "{gl_FragColor=vec4(1.)");
+    return "#extension GL_OES_standard_derivatives:enable\n" + s.replace(/precision (highp|mediump) float;/, "$&float shade(sampler2D t,vec3 s){return step(s.z,texture2D(t,s.xy).r);}");
+  }
   function program(v, f) {
+    if (v1) { v = old(v, false); f = old(f, true); }
     var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (s) { var o = gl.createShader(s[0]); gl.shaderSource(o, s[1]); gl.compileShader(o); gl.attachShader(p, o); });
     ATT.forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { if (window.console) console.warn("zagros3d", gl.getProgramInfoLog(p), gl.getAttachedShaders(p).map(function (s) { return gl.getShaderInfoLog(s); }).join("")); return null; }
@@ -253,14 +273,18 @@
   function use(k) { U = prog[k].u; gl.useProgram(prog[k].p); }
   function set(n, v) { var u = U[n]; if (!u) return; if (u[1] === gl.FLOAT) gl.uniform1f(u[0], v); else if (u[1] === gl.FLOAT_VEC2) gl.uniform2fv(u[0], v); else if (u[1] === gl.FLOAT_VEC3) gl.uniform3fv(u[0], v); else if (u[1] === gl.FLOAT_VEC4) gl.uniform4fv(u[0], v); else if (u[1] === gl.FLOAT_MAT4) gl.uniformMatrix4fv(u[0], false, v); else gl.uniform1i(u[0], v); }
   function upload(g) {
-    var vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, g.v, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.i, gl.STATIC_DRAW);
-    [[3, 0], [3, 3], [1, 6], [3, 7], [1, 10]].forEach(function (q, i) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, q[0], gl.FLOAT, false, 44, q[1] * 4); }); gl.bindVertexArray(null); return { vao: vao, n: g.i.length };
+    var vao = v1 ? null : gl.createVertexArray(), vb = gl.createBuffer(), ib = gl.createBuffer(); if (!v1) gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, g.v, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.i, gl.STATIC_DRAW);
+    if (!v1) { layout(); gl.bindVertexArray(null); } return { vao: vao, vb: vb, ib: ib, n: g.i.length };
   }
-  function draw(k, x, y, z, s, a) { set("put", [x || 0, y || 0, z || 0, s || 1]); set("rot", a === undefined ? [1, 0] : [Math.cos(a), Math.sin(a)]); gl.bindVertexArray(M[k].vao); gl.drawElements(gl.TRIANGLES, M[k].n, gl.UNSIGNED_INT, 0); }
+  function layout() { [[3, 0], [3, 3], [1, 6], [3, 7], [1, 10]].forEach(function (q, i) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, q[0], gl.FLOAT, false, 44, q[1] * 4); }); }
+  function bind(m) { if (!v1) { gl.bindVertexArray(m.vao); return; } gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); layout(); }
+  function draw(k, x, y, z, s, a) { set("put", [x || 0, y || 0, z || 0, s || 1]); set("rot", a === undefined ? [1, 0] : [Math.cos(a), Math.sin(a)]); bind(M[k]); gl.drawElements(gl.TRIANGLES, M[k].n, gl.UNSIGNED_INT, 0); }
   function shadowMap(n) {
-    var t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, n, n);
-    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
-    gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); gl.drawBuffers([gl.NONE]); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { t: t, f: f, n: n };
+    var t = gl.createTexture(), f = gl.createFramebuffer(), c = null; if (v1) { c = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, c); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); }
+    gl.bindTexture(gl.TEXTURE_2D, t); if (v1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT, n, n, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); else gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, n, n);
+    [[gl.TEXTURE_MIN_FILTER, v1 ? gl.NEAREST : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, v1 ? gl.NEAREST : gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); if (!v1) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); if (v1) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c, 0); else gl.drawBuffers([gl.NONE]);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("shadow"); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { t: t, f: f, n: n };
   }
   function lightBox(a, b) { // ماتریس نور که یک جعبه را دقیق در بر می‌گیرد
     var L = norm([-0.45, 0.75, 0.62]), S = norm(cross([0, 1, 0], L)), T = cross(L, S), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
@@ -318,11 +342,11 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); set("fade", show);
     set("load", f > 0.8 ? 1 - smooth(0.8, 0.98, f) : clamp(f / 0.62, 0, 1)); draw("prop"); draw("road"); draw("land");
     draw("arm", BAY, mix(GY + 0.40, GY + 0.245, down), QL); draw("flame", 3.68, GY + 1.05, 0.02, 1 + 0.14 * Math.sin(clock * 11) + 0.08 * Math.sin(clock * 17.3)); draw("ext");
-    list.sort(function (a, b) { return a[2] - b[2]; }).forEach(function (o) { set("fade", o[5] * show); set("load", o[6]); if (o[7]) set("tint", o[7]); draw(o[0], o[1], RY, o[2], o[4], o[3]); }); gl.bindVertexArray(null);
+    list.sort(function (a, b) { return a[2] - b[2]; }).forEach(function (o) { set("fade", o[5] * show); set("load", o[6]); if (o[7]) set("tint", o[7]); draw(o[0], o[1], RY, o[2], o[4], o[3]); });
   }
 
   /* ---------- اجرا ---------- */
-  var raf = 0, last = 0, visible = true, lost = false, quality = 1, slow = 0, frames = 0, boost = 0, speed = 1, ready = false, intro = document.getElementById("intro");
+  var raf = 0, last = 0, visible = true, lost = false, quality = 1, slow = 0, frames = 0, boost = 0, speed = 1, ready = false, crawl = 0, gone = false, intro = document.getElementById("intro");
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!ready || !W || !H) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt((mobile ? 1.1e6 : 2.6e6) / (W * H))) * quality; pw = Math.round(W * dpr); ph = Math.round(H * dpr);
@@ -330,26 +354,29 @@
   }
   function covered() { return document.body.classList.contains("intro-play") && intro && !intro.classList.contains("is-leaving"); }
   function loop(now) {
-    raf = 0; if (!visible || document.hidden || lost) return; var dt = (now - last) / 1000; last = now;
+    raf = 0; if (gone || !visible || document.hidden || lost) return; var dt = (now - last) / 1000; last = now;
     if (!covered()) {
+      if (dt < 0.5) crawl = dt > 0.14 ? crawl + 1 : Math.max(0, crawl - 2); // بیش از آن یعنی مرورگر خودش پنجرهٔ پشت را کند کرده است
+      if (crawl > 14) { giveUp(); return; } // پردازندهٔ گرافیکی از پس صحنه برنمی‌آید
       // اگر دستگاه کند است، وضوح کم می‌شود تا حرکت روان بماند
       if (dt < 0.2 && ++frames > 20) { slow = slow * 0.95 + dt * 0.05; if (frames > 80 && slow > 0.03 && quality > 0.55) { quality *= 0.82; frames = 0; slow = 0.016; resize(); } }
       dt = Math.min(dt, 0.1); speed += (1 + boost * 0.6 - speed) * (1 - Math.exp(-dt * 3)); clock += dt * speed; born += dt; yaw += (tYaw - yaw) * (1 - Math.exp(-dt * 3)); pit += (tPit - pit) * (1 - Math.exp(-dt * 3)); render();
     }
     raf = requestAnimationFrame(loop);
   }
+  function giveUp() { gone = true; ready = false; if (canvas.parentNode) canvas.parentNode.removeChild(canvas); film(); }
   function start() { if (!ready || reduce || raf || !visible || document.hidden || lost) return; last = performance.now(); raf = requestAnimationFrame(loop); }
   window.addEventListener("resize", resize); window.addEventListener("load", resize); if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
-  hero.classList.add("is-3d"); document.body.classList.add("has-hero3d"); if (old) old.parentNode.removeChild(old); hero.insertBefore(canvas, hero.firstChild);
+  hero.insertBefore(canvas, hero.firstChild);
   if (!mobile && !reduce) hero.addEventListener("pointermove", function (e) { tYaw = -(e.clientX / window.innerWidth - 0.5) * 0.36; tPit = (e.clientY / window.innerHeight - 0.5) * 0.10; }, { passive: true });
   [].forEach.call(hero.querySelectorAll(".path"), function (a) { function on() { boost = 1; } function off() { boost = 0; } a.addEventListener("pointerenter", on); a.addEventListener("pointerleave", off); a.addEventListener("focus", on); a.addEventListener("blur", off); });
-  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; });
-  canvas.addEventListener("webglcontextrestored", function () { lost = false; if (setup()) { resize(); start(); } });
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; setTimeout(function () { if (lost) giveUp(); }, 2500); });
+  canvas.addEventListener("webglcontextrestored", function () { lost = false; if (!gone && setup()) { resize(); start(); } });
   document.addEventListener("visibilitychange", start);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; start(); }).observe(hero);
   // ساخت زمین چند ده میلی‌ثانیه طول می‌کشد؛ پس از نخستین رسم صفحه انجام می‌شود
   setTimeout(function () {
-    if (!setup()) { hero.classList.remove("is-3d"); document.body.classList.remove("has-hero3d"); canvas.parentNode.removeChild(canvas); return; }
+    var ok = false; try { ok = setup(); } catch (e) { ok = false; } if (!ok) { giveUp(); return; }
     ready = true; resize(); start(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
   }, 30);
 })();

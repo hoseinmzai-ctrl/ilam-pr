@@ -20,7 +20,14 @@
   var canvas = document.createElement("canvas"), gl = null;
   canvas.className = "intro__gl"; canvas.setAttribute("aria-hidden", "true");
   try { gl = canvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" }); } catch (e) { gl = null; }
-  if (!gl) return;
+  // دستگاه بدون WebGL: تصویر ثابت همین نقشه پشت نشان معمولی می‌آید
+  function still() {
+    if (intro.querySelector("picture") || intro.classList.contains("is-done") || intro.classList.contains("is-leaving")) return;
+    var p = document.createElement("picture"), s = document.createElement("source"), i = document.createElement("img"); p.className = "intro__gl"; p.setAttribute("aria-hidden", "true");
+    s.media = "(max-aspect-ratio: 1/1)"; s.srcset = "assets/img/still-map-m.webp?v=1"; i.alt = ""; i.src = "assets/img/still-map.webp?v=1"; p.appendChild(s); p.appendChild(i);
+    intro.insertBefore(p, intro.firstChild); intro.classList.add("is-3d", "is-still", "is-risen");
+  }
+  if (!gl) { still(); return; }
   var mobile = !!(window.matchMedia && matchMedia("(max-width: 760px), (pointer: coarse)").matches), TAU = Math.PI * 2;
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function smooth(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
@@ -287,13 +294,13 @@
   }
   function begin() {
     if (done || intro.classList.contains("is-done") || intro.classList.contains("is-leaving")) return;
-    if (!setup()) return; makeLogo(); tagIlam = tag("intro__tag--home", "ایلام"); tagGulf = tag("intro__tag--sea", "خلیج فارس");
+    if (!setup()) { still(); return; } makeLogo(); tagIlam = tag("intro__tag--home", "ایلام"); tagGulf = tag("intro__tag--sea", "خلیج فارس");
     intro.insertBefore(canvas, intro.firstChild); intro.classList.add("is-3d"); resize(); window.dispatchEvent(new Event("resize")); // جای بخش‌ها با اندازهٔ تازهٔ نشان دوباره حساب شود
     last = performance.now(); raf = requestAnimationFrame(loop);
     window.addEventListener("resize", resize);
     intro.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; tx = e.clientX / W * 2 - 1; ty = e.clientY / H * 2 - 1; }, { passive: true });
     nodes.forEach(function (n, i) { function on() { hover = i; } function off() { if (hover === i) hover = -1; } n.addEventListener("pointerenter", on); n.addEventListener("pointerleave", off); n.addEventListener("focus", on); n.addEventListener("blur", off); });
-    canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; if (!done) { intro.classList.remove("is-3d"); done = true; } }); // بازگشت به نشان ساده
+    canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; if (!done) { done = true; cancelAnimationFrame(raf); [canvas, tagIlam, tagGulf].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); still(); } });
   }
   function start() { try { begin(); } finally { intro.classList.remove("is-wait"); } }
   var wait = 2, art = ["logo-ilam-relief.png", "logo-ilam-ink.png"].map(function (f) { var i = new Image(); i.onload = function () { if (!--wait) start(); }; i.src = "assets/img/" + f + "?v=1"; return i; });

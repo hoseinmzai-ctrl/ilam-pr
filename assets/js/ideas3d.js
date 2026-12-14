@@ -10,7 +10,8 @@
   var view = root.querySelector(".ideas__view"), canvas = root.querySelector("canvas"), cap = root.querySelector(".ideas__cap"), mini = !cap; // mini: نسخهٔ کوچک سربرگ صفحهٔ چالش‌ها، بدون زیرنویس
   var gl = null;
   try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, stencil: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
-  if (!gl) return;
+  function still() { root.classList.add("is-3d"); if (mini) K.still(root, view, "ideas"); else K.still(root, view, "ideas", "ideas-m"); }
+  if (!gl) { still(); return; }
   var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
   var reduce = mq("(prefers-reduced-motion: reduce)"), mobile = mq("(max-width: 760px), (pointer: coarse)");
   var C = K.C, hex = K.hex, Mesh = K.Mesh, N = CH.length, TAU = Math.PI * 2;
@@ -230,7 +231,7 @@
     return best;
   }
   active = tour[0]; rot = targetRot(); wait = 5.5;
-  if (!setup()) return;
+  if (!setup()) { still(); return; }
   root.classList.add("is-3d"); caption();
   view.addEventListener("pointerdown", function (e) { if (e.button) return; drag = { x: e.clientX, r: rot, far: 0 }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
   view.addEventListener("pointermove", function (e) {

@@ -10,7 +10,8 @@
   if (!root || !K || !list.some(function (c) { return c.id === "tech1"; })) return;
   var view = root.querySelector(".ideas__view"), canvas = root.querySelector("canvas"), gl = null;
   try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, stencil: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
-  if (!gl) return;
+  function still() { root.classList.add("is-3d"); K.still(root, view, "contest"); }
+  if (!gl) { still(); return; }
   var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
   var reduce = mq("(prefers-reduced-motion: reduce)"), mobile = mq("(max-width: 760px), (pointer: coarse)");
   var C = K.C, hex = K.hex, Mesh = K.Mesh, TAU = Math.PI * 2;
@@ -183,7 +184,7 @@
     raf = requestAnimationFrame(loop);
   }
   function start() { if (reduce || raf || !visible || document.hidden || lost) return; last = performance.now(); raf = requestAnimationFrame(loop); }
-  if (!setup()) return;
+  if (!setup()) { still(); return; }
   root.classList.add("is-3d");
   view.addEventListener("pointerdown", function (e) { if (e.button) return; drag = { x: e.clientX, s: spin }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
   view.addEventListener("pointermove", function (e) { if (!drag) return; spin = drag.s - (e.clientX - drag.x) * 0.009; if (reduce) { layout(0); draw(); } });
